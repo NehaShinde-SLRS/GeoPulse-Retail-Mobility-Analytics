@@ -5,15 +5,6 @@
   An intelligent geospatial analytics platform for mobility insights, retail coverage, and location opportunities.
 </p>
 
-<p align="center">
-  ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-  ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge)
-  ![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white)
-  ![Status](https://img.shields.io/badge/Status-In%20Development-success?style=for-the-badge)
-</p>
-
----
-
 ## 🚀 About the Project
 
 **GeoPulse** combines geospatial engineering, simulated GPS mobility data, and retail analytics to identify mobility hotspots, evaluate store coverage, explore competition, and discover potential retail expansion opportunities.
