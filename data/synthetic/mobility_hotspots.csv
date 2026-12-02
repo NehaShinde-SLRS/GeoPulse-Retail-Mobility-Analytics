@@ -1,0 +1,7 @@
+hotspot_id,center_latitude,center_longitude,gps_ping_count,unique_devices,hotspot_type,nearest_store_id,nearest_store_name,nearest_store_category,nearest_store_distance_m,retail_distance_band
+0,18.51355429220552,73.86537534204429,100755,1000,Major Mobility Region,GP_STORE_009,GeoPulse Retail Store 9,Fashion,4490.25,Over 1 km
+1,18.560011809015755,73.9099966598939,32459,1000,Major Mobility Region,GP_STORE_005,GeoPulse Retail Store 5,Lifestyle,2095.44,Over 1 km
+5,18.52174981667619,73.86024635580186,42,41,Localized Activity Cluster,GP_STORE_010,GeoPulse Retail Store 10,Lifestyle,4233.85,Over 1 km
+4,18.50805986425137,73.88086629639028,25,25,Localized Activity Cluster,GP_STORE_009,GeoPulse Retail Store 9,Fashion,3558.32,Over 1 km
+3,18.508382332440046,73.87118543272176,22,22,Localized Activity Cluster,GP_STORE_009,GeoPulse Retail Store 9,Fashion,3745.64,Over 1 km
+2,18.53160509639202,73.85988945215836,22,22,Localized Activity Cluster,GP_STORE_020,GeoPulse Retail Store 20,Electronics,4387.02,Over 1 km
