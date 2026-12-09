@@ -61,7 +61,7 @@ React Interactive Dashboard
 |---|---|---|
 | 1–5 | Data generation, retail datasets, Snowflake | ✅ Completed |
 | 6–10 | Sedona, catchments, spatial joins, H3, DBSCAN | ✅ Completed |
-| 11–15 | Mobility trends, catchments, competition, PulseScore | 🔜 Planned |
+| 11–15 | Mobility trends, catchments, competition, PulseScore | ✅ Completed |
 | 16–18 | React dashboard, API, interactive maps | 🔜 Planned |
 | 19–20 | Airflow, testing, documentation, final demo | 🔜 Planned |
 
