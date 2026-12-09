@@ -1,79 +1,102 @@
-# 🌍 GeoPulse – Retail Mobility & Location Intelligence
+🌍 GeoPulse – Retail Mobility & Location Intelligence
 
 <p align="center">
   <strong>Turning Mobility Data into Smarter Retail Decisions</strong><br/>
-  An intelligent geospatial analytics platform for mobility insights, retail coverage, and location opportunities.
-</p>
+  An intelligent geospatial analytics project for mobility insights, retail coverage analysis, and location-based opportunities.
+</p>🚀 About the Project
 
-## 🚀 About the Project
+GeoPulse is a geospatial analytics project that combines synthetic GPS mobility data, spatial processing, and retail intelligence to understand movement patterns and evaluate potential retail opportunities.
 
-**GeoPulse** combines geospatial engineering, simulated GPS mobility data, and retail analytics to identify mobility hotspots, evaluate store coverage, explore competition, and discover potential retail expansion opportunities.
+The project analyzes mobility hotspots, store catchment areas, customer movement patterns, competitor proximity, store cannibalization risk, and underserved retail locations.
 
-The goal is to build an interactive platform with intelligent recommendations and a what-if scenario simulator.
+The ultimate goal is to develop an intelligent retail location platform with an interactive dashboard, explainable location scoring, and a what-if scenario simulator.
 
-## ✨ Key Features
+Current progress: Days 1–14 completed.
 
-- 📍 **Mobility Intelligence** – Analyze simulated GPS movement patterns.
-- 🗺️ **H3 Mobility Grid** – Aggregate activity into hexagonal geographic cells.
-- 🔥 **Hotspot Detection** – Identify mobility clusters using DBSCAN.
-- 🏬 **Store Catchment Analysis** – Evaluate retail coverage.
-- ⚔️ **Cannibalization Intelligence** – Estimate potential store overlap.
-- 💡 **Retail White-Space Detection** – Identify areas with limited retail coverage.
-- 📊 **PulseScore** – Rank potential retail locations.
-- 🎛️ **Scenario Simulator** – Explore alternative retail scenarios.
-- 🖥️ **Interactive Dashboard** – Visualize insights through maps and analytics.
+✨ Implemented Features
 
-## 🛠️ Technology Stack
+- 📍 Mobility Intelligence – Analyze simulated GPS movement patterns and activity levels.
+- 🗺️ H3 Mobility Grid – Aggregate mobility observations into H3 geographic cells.
+- 🔥 Hotspot Detection – Identify mobility clusters using DBSCAN.
+- 🏬 Store Catchment Analysis – Generate store coverage areas using spatial buffers.
+- 🔗 GPS-to-Store Spatial Join – Associate GPS observations with store catchment areas.
+- ⏰ Time-Based Mobility Intelligence – Analyze hourly, weekday, and weekend mobility patterns.
+- 🔄 Dynamic Catchment Intelligence – Compare fixed and mobility-informed store catchments.
+- ⚔️ Cannibalization Intelligence – Estimate potential store overlap and cannibalization risk.
+- 💡 Retail White-Space Detection – Identify mobility-active areas with limited nearby retail coverage.
+- 📊 White-Space Opportunity Score – Rank candidate areas using a weighted heuristic score.
 
-| Area | Technologies |
-|---|---|
-| Programming | Python, SQL |
-| Data Analysis | Pandas, NumPy |
-| Geospatial | GeoPandas, H3, Apache Sedona |
-| Big Data | PySpark |
-| Machine Learning | Scikit-learn, DBSCAN |
-| Warehouse | Snowflake |
-| Backend | FastAPI (planned) |
-| Frontend | React, Vite (planned) |
-| Automation | Apache Airflow (planned) |
+🛠️ Technology Stack
 
-## 🏗️ Project Architecture
+Area| Technologies
+Programming| Python, SQL
+Data Analysis| Pandas, NumPy
+Data Visualization| Matplotlib, Seaborn, Folium
+Geospatial| GeoPandas, H3, Apache Sedona
+Big Data| PySpark
+Machine Learning| Scikit-learn, DBSCAN
+Data Warehouse| Snowflake
+Notebooks| Google Colab, Jupyter Notebook
+Version Control| Git, GitHub
+Backend| FastAPI (planned)
+Frontend| React, Vite (planned)
+Workflow Automation| Apache Airflow (planned)
 
-```text
+🏗️ Project Architecture
+
 Synthetic GPS & Retail Data
           ↓
 Data Processing – Python / Pandas
           ↓
-Geospatial Processing – PySpark / Sedona
+Geospatial Processing – PySpark / Apache Sedona
           ↓
-Mobility Intelligence – H3 / DBSCAN
+Mobility Aggregation – H3
           ↓
-Retail Analytics & PulseScore
+Mobility Hotspot Detection – DBSCAN
           ↓
-FastAPI Backend
+Retail Intelligence & Spatial Analytics
           ↓
-React Interactive Dashboard
-```
+Catchment & Cannibalization Analysis
+          ↓
+Retail White-Space Detection
+          ↓
+Candidate Zone Ranking & Visualization
+          ↓
+Future API & Interactive Dashboard
 
-## 📊 20-Day Project Roadmap
+📅 20-Day Project Roadmap
 
-| Days | Milestones | Status |
-|---|---|---|
-| 1–5 | Data generation, retail datasets, Snowflake | ✅ Completed |
-| 6–10 | Sedona, catchments, spatial joins, H3, DBSCAN | ✅ Completed |
-| 11–15 | Mobility trends, catchments, competition, PulseScore | ✅ Completed |
-| 16–18 | React dashboard, API, interactive maps | 🔜 Planned |
-| 19–20 | Airflow, testing, documentation, final demo | 🔜 Planned |
+Days| Milestones| Status
+1–5| Data generation, retail datasets, and Snowflake integration| ✅ Completed
+6–10| Apache Sedona, PySpark, catchments, spatial joins, H3, and DBSCAN| ✅ Completed
+11| Time-Based Mobility Intelligence| ✅ Completed
+12| Dynamic Catchment Intelligence| ✅ Completed
+13| Competitor & Cannibalization Intelligence| ✅ Completed
+14| Retail White-Space Detection| ✅ Completed
+15| PulseScore / Retail Opportunity Ranking| 🔜 Planned
+16–18| FastAPI backend, React dashboard, and interactive maps| 🔜 Planned
+19–20| Airflow automation, testing, documentation, and final demo| 🔜 Planned
 
-## 📁 Repository Structure
+📁 Repository Structure
 
-```text
-GeoPulse/
+GeoPulse-Retail-Mobility-Analytics/
+│
 ├── data/
 │   ├── raw/
 │   ├── processed/
 │   └── synthetic/
+│
 ├── notebooks/
+│   ├── 06_apache_sedona_pyspark_integration.ipynb
+│   ├── 07_store_catchment_area_generation.ipynb
+│   ├── 08_gps_to_store_spatial_join.ipynb
+│   ├── 09_h3_mobility_intelligence.ipynb
+│   ├── 10_mobility_hotspot_detection.ipynb
+│   ├── 11_time_based_mobility_intelligence.ipynb
+│   ├── 12_dynamic_catchment_intelligence.ipynb
+│   ├── 13_competitor_cannibalization_intelligence.ipynb
+│   └── 14_retail_white_space_detection.ipynb
+│
 ├── data_generator/
 ├── spatial_engine/
 ├── snowflake/
@@ -83,43 +106,78 @@ GeoPulse/
 ├── frontend/
 ├── airflow/
 ├── scripts/
+│
+├── requirements.txt
 └── README.md
-```
 
-## 📈 Current Analytical Outputs
+📊 Key Analytical Outputs
 
-| Dataset | Description |
-|---|---|
-| `synthetic_gps_data.csv` | Synthetic GPS observations |
-| `realistic_urban_mobility.csv` | Simulated mobility patterns |
-| `store_locations.csv` | Fictional retail stores |
-| `competitor_locations.csv` | Fictional competitors |
-| `store_catchments_500m.csv` | Store catchment areas |
-| `store_mobility_analysis.csv` | Store mobility analysis |
-| `h3_mobility_grid.csv` | H3 mobility aggregation |
-| `mobility_hotspots.csv` | DBSCAN hotspot results |
+Dataset / Output| Description
+"synthetic_gps_data.csv"| Synthetic GPS observations
+"realistic_urban_mobility.csv"| Simulated urban mobility patterns
+"store_locations.csv"| Fictional retail store locations
+"competitor_locations.csv"| Fictional competitor locations
+"store_catchments_500m.csv"| Store catchment areas
+"store_mobility_analysis.csv"| Aggregated store-level mobility analysis
+"h3_mobility_grid.csv"| H3-based mobility aggregation
+"mobility_hotspots.csv"| DBSCAN-based hotspot results
+"hourly_mobility_analytics.csv"| Hourly and weekday/weekend mobility analysis
+"dynamic_store_catchments.csv"| Fixed and adaptive catchment analysis
+"retail_competitor_analysis.csv"| Store cannibalization risk analysis
+"underserved_retail_zones.csv"| Ranked underserved retail candidate zones
+"retail_white_space_dashboard.png"| Retail white-space analytical dashboard
 
-## 🌟 Upcoming Innovations
+💡 Day 14 – Retail White-Space Detection
 
-1. **Dynamic Catchment Engine** – Mobility-informed retail coverage.
-2. **Cannibalization Risk Score** – Potential competition and store overlap.
-3. **White-Space Detector** – Identify underserved areas.
-4. **PulseScore Engine** – Explainable retail opportunity ranking.
-5. **What-if Simulator** – Evaluate alternative location scenarios.
+The Day 14 analysis identifies potentially underserved retail locations by combining mobility intensity, store proximity, competitor proximity, and category coverage.
 
-## ⚙️ Getting Started
+Key analytical results:
 
-```bash
+- 96 H3 mobility cells analyzed.
+- 94 cells classified as underserved based on the 500-meter store coverage criterion.
+- 3 cells classified as high-opportunity zones using the selected heuristic thresholds.
+- Top candidate zone achieved a white-space score of 91.62/100.
+- 94 underserved candidate zones exported to CSV.
+- An analytical dashboard and an interactive Folium map were generated.
+
+White-Space Score components:
+
+- Mobility intensity – 45%
+- Distance from nearest store – 35%
+- Missing retail categories – 10%
+- Distance from nearest competitor – 10%
+
+The score is a weighted analytical heuristic for exploratory ranking, not a validated commercial site-selection prediction.
+
+🌟 Upcoming Development
+
+1. PulseScore Engine – Develop an explainable retail opportunity ranking system.
+2. What-if Scenario Simulator – Explore alternative store-location scenarios.
+3. FastAPI Backend – Build APIs to serve analytical results.
+4. React Dashboard – Develop an interactive user interface.
+5. Interactive Maps – Integrate geospatial results into the dashboard.
+6. Apache Airflow – Automate data processing and analytical workflows.
+7. Testing & Documentation – Validate the project and prepare the final demonstration.
+
+⚙️ Getting Started
+
+Clone the repository:
+
 git clone https://github.com/NehaShinde-SLRS/GeoPulse-Retail-Mobility-Analytics.git
+
 cd GeoPulse-Retail-Mobility-Analytics
+
+Install dependencies:
+
 pip install -r requirements.txt
-```
 
-Explore the notebooks using Jupyter Notebook or Google Colab.
+Open the notebooks using Google Colab or Jupyter Notebook to explore the analysis.
 
-## ⚠️ Data Disclaimer
+⚠️ Data Disclaimer
 
-This project uses **synthetic GPS mobility data and fictional retail locations** for experimentation and development. Results are simulated analytical estimates, not verified real-world footfall or commercial predictions.
+This project uses synthetic GPS mobility data and fictional retail locations for experimentation and development.
+
+The mobility patterns, coverage metrics, hotspot results, and retail opportunity scores are simulated analytical outputs. They should not be interpreted as verified real-world footfall measurements or validated commercial predictions.
 
 ---
 
