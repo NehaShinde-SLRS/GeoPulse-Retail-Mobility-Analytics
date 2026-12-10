@@ -1,0 +1,3399 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9601bbea647c429d9f80be687ea0e66b {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+<div style="
+position: fixed;
+bottom: 35px;
+left: 35px;
+width: 210px;
+z-index: 9999;
+background-color: white;
+border: 2px solid grey;
+border-radius: 8px;
+padding: 12px;
+font-size: 13px;
+">
+<b>PulseScore Priority</b><br><br>
+<span style="color:green;">●</span> High Priority<br>
+<span style="color:orange;">●</span> Medium Priority<br>
+<span style="color:blue;">●</span> Low Priority<br>
+<span style="color:red;">★</span> Top 3 Candidates<br>
+<hr>
+<b>94 Candidate Locations</b>
+</div>
+    
+            <div class="folium-map" id="map_9601bbea647c429d9f80be687ea0e66b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9601bbea647c429d9f80be687ea0e66b = L.map(
+                "map_9601bbea647c429d9f80be687ea0e66b",
+                {
+                    center: [18.52850858705461, 73.87779863088579],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_efda165ef9c7f7b2375f0adfa0d83b00 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_efda165ef9c7f7b2375f0adfa0d83b00.addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+            var circle_marker_c06350cb28848c38f1dce0a87e02945a = L.circleMarker(
+                [18.51897329834083, 73.87989197389263],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_d571fc1b3e6911e3bd54bd89d69946ba = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6e823468a3be31f3e042ac30db0229e7 = $(`<div id="html_6e823468a3be31f3e042ac30db0229e7" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #1<br>         <b>H3 Cell:</b> 8860885001fffff<br>         <b>PulseScore:</b> 84.10/100<br>         <b>Priority:</b> High<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #1 with PulseScore 84.10. Mobility score: 100.0/100. Nearest store is 4774 m away, with no store within 500 m. Nearest competitor is 2753 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_d571fc1b3e6911e3bd54bd89d69946ba.setContent(html_6e823468a3be31f3e042ac30db0229e7);
+            
+        
+
+        circle_marker_c06350cb28848c38f1dce0a87e02945a.bindPopup(popup_d571fc1b3e6911e3bd54bd89d69946ba)
+        ;
+
+        
+    
+    
+            circle_marker_c06350cb28848c38f1dce0a87e02945a.bindTooltip(
+                `<div>
+                     Rank #1 | Score: 84.10 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1dd72ec5ac536221d627e6f3e691a4bf = L.circleMarker(
+                [18.525305623677003, 73.87590983368655],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_8e456ba5cca45c2fe0353327cd38717a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_54a9f5a2dae0b48e63894d8d045ef4af = $(`<div id="html_54a9f5a2dae0b48e63894d8d045ef4af" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #2<br>         <b>H3 Cell:</b> 8860885007fffff<br>         <b>PulseScore:</b> 72.95/100<br>         <b>Priority:</b> High<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #2 with PulseScore 72.95. Mobility score: 66.2/100. Nearest store is 5356 m away, with no store within 500 m. Nearest competitor is 2093 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_8e456ba5cca45c2fe0353327cd38717a.setContent(html_54a9f5a2dae0b48e63894d8d045ef4af);
+            
+        
+
+        circle_marker_1dd72ec5ac536221d627e6f3e691a4bf.bindPopup(popup_8e456ba5cca45c2fe0353327cd38717a)
+        ;
+
+        
+    
+    
+            circle_marker_1dd72ec5ac536221d627e6f3e691a4bf.bindTooltip(
+                `<div>
+                     Rank #2 | Score: 72.95 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac0e09bf90927a85704009f1c88abd56 = L.circleMarker(
+                [18.52508693991948, 73.88324326924614],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_9c45c29f4c47ec8226c19abe62bbd6e9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ec5a85f37de0a473686416dd9f738468 = $(`<div id="html_ec5a85f37de0a473686416dd9f738468" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #3<br>         <b>H3 Cell:</b> 8860885005fffff<br>         <b>PulseScore:</b> 68.30/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #3 with PulseScore 68.30. Mobility score: 44.6/100. Nearest store is 5399 m away, with no store within 500 m. Nearest competitor is 2848 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_9c45c29f4c47ec8226c19abe62bbd6e9.setContent(html_ec5a85f37de0a473686416dd9f738468);
+            
+        
+
+        circle_marker_ac0e09bf90927a85704009f1c88abd56.bindPopup(popup_9c45c29f4c47ec8226c19abe62bbd6e9)
+        ;
+
+        
+    
+    
+            circle_marker_ac0e09bf90927a85704009f1c88abd56.bindTooltip(
+                `<div>
+                     Rank #3 | Score: 68.30 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3db91975c7c5b6680c8a39ea89dcd712 = L.circleMarker(
+                [18.502952182201053, 73.85466315341614],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_723fb01c58e74f47a728c06c8309cdc2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_739bae932f28d814976b6e3a169623db = $(`<div id="html_739bae932f28d814976b6e3a169623db" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #4<br>         <b>H3 Cell:</b> 886088501bfffff<br>         <b>PulseScore:</b> 66.43/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #4 with PulseScore 66.43. Mobility score: 66.4/100. Nearest store is 3405 m away, with no store within 500 m. Nearest competitor is 3092 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_723fb01c58e74f47a728c06c8309cdc2.setContent(html_739bae932f28d814976b6e3a169623db);
+            
+        
+
+        circle_marker_3db91975c7c5b6680c8a39ea89dcd712.bindPopup(popup_723fb01c58e74f47a728c06c8309cdc2)
+        ;
+
+        
+    
+    
+            circle_marker_3db91975c7c5b6680c8a39ea89dcd712.bindTooltip(
+                `<div>
+                     Rank #4 | Score: 66.43 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e51c7c2509041b12a4b7e888bed2938 = L.circleMarker(
+                [18.502359691011243, 73.84752730079356],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_d89a169a76011abe257a61dcdb6efec2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_00f7d4f173b6aaf4bc3062f28375725a = $(`<div id="html_00f7d4f173b6aaf4bc3062f28375725a" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #5<br>         <b>H3 Cell:</b> 88608850cdfffff<br>         <b>PulseScore:</b> 66.01/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #5 with PulseScore 66.01. Mobility score: 75.1/100. Nearest store is 2681 m away, with no store within 500 m. Nearest competitor is 3184 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_d89a169a76011abe257a61dcdb6efec2.setContent(html_00f7d4f173b6aaf4bc3062f28375725a);
+            
+        
+
+        circle_marker_1e51c7c2509041b12a4b7e888bed2938.bindPopup(popup_d89a169a76011abe257a61dcdb6efec2)
+        ;
+
+        
+    
+    
+            circle_marker_1e51c7c2509041b12a4b7e888bed2938.bindTooltip(
+                `<div>
+                     Rank #5 | Score: 66.01 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d50253b288e0eb3a6b9528ae0862f7a = L.circleMarker(
+                [18.49652424841291, 73.85094106229909],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_8faebda23db17a9de34e1d84a39653f3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5d889cbd17450c8dc9c3155df2ff5437 = $(`<div id="html_5d889cbd17450c8dc9c3155df2ff5437" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #6<br>         <b>H3 Cell:</b> 88608852a7fffff<br>         <b>PulseScore:</b> 64.41/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #6 with PulseScore 64.41. Mobility score: 71.3/100. Nearest store is 2792 m away, with no store within 500 m. Nearest competitor is 2941 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_8faebda23db17a9de34e1d84a39653f3.setContent(html_5d889cbd17450c8dc9c3155df2ff5437);
+            
+        
+
+        circle_marker_2d50253b288e0eb3a6b9528ae0862f7a.bindPopup(popup_8faebda23db17a9de34e1d84a39653f3)
+        ;
+
+        
+    
+    
+            circle_marker_2d50253b288e0eb3a6b9528ae0862f7a.bindTooltip(
+                `<div>
+                     Rank #6 | Score: 64.41 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc02a44263202fe98051ae0cdb4a0e92 = L.circleMarker(
+                [18.51918584817211, 73.88669409886475],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_9ef5679977ecdfdc8e9552fd173d4f75 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7cb7160bcc59b3a48fbf06eac5e9c744 = $(`<div id="html_7cb7160bcc59b3a48fbf06eac5e9c744" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #7<br>         <b>H3 Cell:</b> 886088500dfffff<br>         <b>PulseScore:</b> 63.70/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #7 with PulseScore 63.70. Mobility score: 34.4/100. Nearest store is 4830 m away, with no store within 500 m. Nearest competitor is 3393 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_9ef5679977ecdfdc8e9552fd173d4f75.setContent(html_7cb7160bcc59b3a48fbf06eac5e9c744);
+            
+        
+
+        circle_marker_fc02a44263202fe98051ae0cdb4a0e92.bindPopup(popup_9ef5679977ecdfdc8e9552fd173d4f75)
+        ;
+
+        
+    
+    
+            circle_marker_fc02a44263202fe98051ae0cdb4a0e92.bindTooltip(
+                `<div>
+                     Rank #7 | Score: 63.70 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_29369b386863a70c2049e6818f418db6 = L.circleMarker(
+                [18.55675381232169, 73.90896030492945],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_3159cce2638e88d4796309c25ccd705f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5edcd3bc5fdee19ef623e37040009c9d = $(`<div id="html_5edcd3bc5fdee19ef623e37040009c9d" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #8<br>         <b>H3 Cell:</b> 8860885155fffff<br>         <b>PulseScore:</b> 60.41/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #8 with PulseScore 60.41. Mobility score: 72.1/100. Nearest store is 2035 m away, with no store within 500 m. Nearest competitor is 2852 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_3159cce2638e88d4796309c25ccd705f.setContent(html_5edcd3bc5fdee19ef623e37040009c9d);
+            
+        
+
+        circle_marker_29369b386863a70c2049e6818f418db6.bindPopup(popup_3159cce2638e88d4796309c25ccd705f)
+        ;
+
+        
+    
+    
+            circle_marker_29369b386863a70c2049e6818f418db6.bindTooltip(
+                `<div>
+                     Rank #8 | Score: 60.41 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc4df43b1a5ae3ad0749883ed2c96f28 = L.circleMarker(
+                [18.51875808961772, 73.87268742218798],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_0d322ab53fe2ad473c215355e77b1c1f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a556d0547acc902d9ff698ddee340711 = $(`<div id="html_a556d0547acc902d9ff698ddee340711" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #9<br>         <b>H3 Cell:</b> 8860885003fffff<br>         <b>PulseScore:</b> 60.33/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #9 with PulseScore 60.33. Mobility score: 37.5/100. Nearest store is 4832 m away, with no store within 500 m. Nearest competitor is 2129 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_0d322ab53fe2ad473c215355e77b1c1f.setContent(html_a556d0547acc902d9ff698ddee340711);
+            
+        
+
+        circle_marker_fc4df43b1a5ae3ad0749883ed2c96f28.bindPopup(popup_0d322ab53fe2ad473c215355e77b1c1f)
+        ;
+
+        
+    
+    
+            circle_marker_fc4df43b1a5ae3ad0749883ed2c96f28.bindTooltip(
+                `<div>
+                     Rank #9 | Score: 60.33 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_65e6ca5209d8321a5ed0e6479376b49b = L.circleMarker(
+                [18.510283922343152, 73.85934295568708],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_1b8e32711349ac54673a5be9ba2470c1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_dcc4aaf8eed1a93e291952928a65a3f5 = $(`<div id="html_dcc4aaf8eed1a93e291952928a65a3f5" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #10<br>         <b>H3 Cell:</b> 8860885011fffff<br>         <b>PulseScore:</b> 59.57/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #10 with PulseScore 59.57. Mobility score: 48.2/100. Nearest store is 3861 m away, with no store within 500 m. Nearest competitor is 2283 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_1b8e32711349ac54673a5be9ba2470c1.setContent(html_dcc4aaf8eed1a93e291952928a65a3f5);
+            
+        
+
+        circle_marker_65e6ca5209d8321a5ed0e6479376b49b.bindPopup(popup_1b8e32711349ac54673a5be9ba2470c1)
+        ;
+
+        
+    
+    
+            circle_marker_65e6ca5209d8321a5ed0e6479376b49b.bindTooltip(
+                `<div>
+                     Rank #10 | Score: 59.57 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2bb8c6e390d153d4de0a464f566efd0c = L.circleMarker(
+                [18.532178185915395, 73.87144009387632],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_01cdd3d4d7d1a40ad59dbdb73c246c71 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ffc62cb36dab49e14280ac32716184f5 = $(`<div id="html_ffc62cb36dab49e14280ac32716184f5" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #11<br>         <b>H3 Cell:</b> 886088503dfffff<br>         <b>PulseScore:</b> 58.99/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #11 with PulseScore 58.99. Mobility score: 44.8/100. Nearest store is 4487 m away, with no store within 500 m. Nearest competitor is 1543 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_01cdd3d4d7d1a40ad59dbdb73c246c71.setContent(html_ffc62cb36dab49e14280ac32716184f5);
+            
+        
+
+        circle_marker_2bb8c6e390d153d4de0a464f566efd0c.bindPopup(popup_01cdd3d4d7d1a40ad59dbdb73c246c71)
+        ;
+
+        
+    
+    
+            circle_marker_2bb8c6e390d153d4de0a464f566efd0c.bindTooltip(
+                `<div>
+                     Rank #11 | Score: 58.99 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f9da73b1661332601c737b2a35396b1 = L.circleMarker(
+                [18.525937110339992, 73.86820063627799],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_545b691ebe6dcef34475f290c20e48c8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7ee00e9ae4e4fafaffe18fed4e1bceb7 = $(`<div id="html_7ee00e9ae4e4fafaffe18fed4e1bceb7" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #12<br>         <b>H3 Cell:</b> 8860885039fffff<br>         <b>PulseScore:</b> 58.49/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #12 with PulseScore 58.49. Mobility score: 36.8/100. Nearest store is 5090 m away, with no store within 500 m. Nearest competitor is 1305 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_545b691ebe6dcef34475f290c20e48c8.setContent(html_7ee00e9ae4e4fafaffe18fed4e1bceb7);
+            
+        
+
+        circle_marker_2f9da73b1661332601c737b2a35396b1.bindPopup(popup_545b691ebe6dcef34475f290c20e48c8)
+        ;
+
+        
+    
+    
+            circle_marker_2f9da73b1661332601c737b2a35396b1.bindTooltip(
+                `<div>
+                     Rank #12 | Score: 58.49 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ded54801f2a43304472fdd2a18458e13 = L.circleMarker(
+                [18.562740891544617, 73.91236267564955],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_05079d6445afce42d6435f6adf696a33 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_3e42857f61b07c5d6bf728389ef0e0b9 = $(`<div id="html_3e42857f61b07c5d6bf728389ef0e0b9" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #13<br>         <b>H3 Cell:</b> 8860885109fffff<br>         <b>PulseScore:</b> 57.73/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #13 with PulseScore 57.73. Mobility score: 70.3/100. Nearest store is 2075 m away, with no store within 500 m. Nearest competitor is 2209 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_05079d6445afce42d6435f6adf696a33.setContent(html_3e42857f61b07c5d6bf728389ef0e0b9);
+            
+        
+
+        circle_marker_ded54801f2a43304472fdd2a18458e13.bindPopup(popup_05079d6445afce42d6435f6adf696a33)
+        ;
+
+        
+    
+    
+            circle_marker_ded54801f2a43304472fdd2a18458e13.bindTooltip(
+                `<div>
+                     Rank #13 | Score: 57.73 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ad71f6d5b4c1df0745e5364a988749e = L.circleMarker(
+                [18.513113475432764, 73.88333693268068],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_ea1369174edd8626ce660e2d8df2204c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c93eefb998035dfb0bf895e19f3303ca = $(`<div id="html_c93eefb998035dfb0bf895e19f3303ca" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #14<br>         <b>H3 Cell:</b> 8860885009fffff<br>         <b>PulseScore:</b> 56.83/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #14 with PulseScore 56.83. Mobility score: 25.1/100. Nearest store is 4126 m away, with no store within 500 m. Nearest competitor is 3405 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_ea1369174edd8626ce660e2d8df2204c.setContent(html_c93eefb998035dfb0bf895e19f3303ca);
+            
+        
+
+        circle_marker_0ad71f6d5b4c1df0745e5364a988749e.bindPopup(popup_ea1369174edd8626ce660e2d8df2204c)
+        ;
+
+        
+    
+    
+            circle_marker_0ad71f6d5b4c1df0745e5364a988749e.bindTooltip(
+                `<div>
+                     Rank #14 | Score: 56.83 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_42d86a33a5830a9072127536f30a1dd8 = L.circleMarker(
+                [18.519365619687985, 73.89401493984671],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_e16374d13238d0cfbd8920f8ab24c3a3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d116a7d819744759072a26b12a7e4dc0 = $(`<div id="html_d116a7d819744759072a26b12a7e4dc0" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #15<br>         <b>H3 Cell:</b> 886088506bfffff<br>         <b>PulseScore:</b> 54.90/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #15 with PulseScore 54.90. Mobility score: 1.1/100. Nearest store is 4891 m away, with no store within 500 m. Nearest competitor is 4112 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_e16374d13238d0cfbd8920f8ab24c3a3.setContent(html_d116a7d819744759072a26b12a7e4dc0);
+            
+        
+
+        circle_marker_42d86a33a5830a9072127536f30a1dd8.bindPopup(popup_e16374d13238d0cfbd8920f8ab24c3a3)
+        ;
+
+        
+    
+    
+            circle_marker_42d86a33a5830a9072127536f30a1dd8.bindTooltip(
+                `<div>
+                     Rank #15 | Score: 54.90 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1baf97465c8c79693948b6faea257b78 = L.circleMarker(
+                [18.512746772028024, 73.87634375682349],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_ec21343b684c5f3f805300b7024f0e59 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ad955c98a1f18e6ca12511a0a2b6397c = $(`<div id="html_ad955c98a1f18e6ca12511a0a2b6397c" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #16<br>         <b>H3 Cell:</b> 886088500bfffff<br>         <b>PulseScore:</b> 53.66/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #16 with PulseScore 53.66. Mobility score: 21.8/100. Nearest store is 4111 m away, with no store within 500 m. Nearest competitor is 2861 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_ec21343b684c5f3f805300b7024f0e59.setContent(html_ad955c98a1f18e6ca12511a0a2b6397c);
+            
+        
+
+        circle_marker_1baf97465c8c79693948b6faea257b78.bindPopup(popup_ec21343b684c5f3f805300b7024f0e59)
+        ;
+
+        
+    
+    
+            circle_marker_1baf97465c8c79693948b6faea257b78.bindTooltip(
+                `<div>
+                     Rank #16 | Score: 53.66 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84c2acaa95226aad3878a33c9dffa50e = L.circleMarker(
+                [18.52541277339117, 73.8903737154844],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_e68a9b5a91590d8175468407eda2b28e = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f5cf9cdb343f5e207c4b0eec677a5398 = $(`<div id="html_f5cf9cdb343f5e207c4b0eec677a5398" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #17<br>         <b>H3 Cell:</b> 8860885063fffff<br>         <b>PulseScore:</b> 53.44/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #17 with PulseScore 53.44. Mobility score: 4.4/100. Nearest store is 4751 m away, with no store within 500 m. Nearest competitor is 3579 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_e68a9b5a91590d8175468407eda2b28e.setContent(html_f5cf9cdb343f5e207c4b0eec677a5398);
+            
+        
+
+        circle_marker_84c2acaa95226aad3878a33c9dffa50e.bindPopup(popup_e68a9b5a91590d8175468407eda2b28e)
+        ;
+
+        
+    
+    
+            circle_marker_84c2acaa95226aad3878a33c9dffa50e.bindTooltip(
+                `<div>
+                     Rank #17 | Score: 53.44 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80c8b95a9f206b993ffe7a9d74399f01 = L.circleMarker(
+                [18.5130253795216, 73.89765192460963],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_e35239e09bcb90954abc655071e9b13b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_dd1a2b7265edf47c4ea2189ce183f426 = $(`<div id="html_dd1a2b7265edf47c4ea2189ce183f426" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #18<br>         <b>H3 Cell:</b> 8860885045fffff<br>         <b>PulseScore:</b> 53.05/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #18 with PulseScore 53.05. Mobility score: 0.0/100. Nearest store is 4462 m away, with no store within 500 m. Nearest competitor is 4323 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_e35239e09bcb90954abc655071e9b13b.setContent(html_dd1a2b7265edf47c4ea2189ce183f426);
+            
+        
+
+        circle_marker_80c8b95a9f206b993ffe7a9d74399f01.bindPopup(popup_e35239e09bcb90954abc655071e9b13b)
+        ;
+
+        
+    
+    
+            circle_marker_80c8b95a9f206b993ffe7a9d74399f01.bindTooltip(
+                `<div>
+                     Rank #18 | Score: 53.05 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0802f2656f9f90b1308f0492053fc1a0 = L.circleMarker(
+                [18.56252269217391, 73.90551967680395],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_1585bdc17b9eb8f48f9bf7c11728b45d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_04bbda7d155b1a4623ff316714812d62 = $(`<div id="html_04bbda7d155b1a4623ff316714812d62" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #19<br>         <b>H3 Cell:</b> 886088510bfffff<br>         <b>PulseScore:</b> 52.80/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #19 with PulseScore 52.80. Mobility score: 51.6/100. Nearest store is 2359 m away, with no store within 500 m. Nearest competitor is 2248 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_1585bdc17b9eb8f48f9bf7c11728b45d.setContent(html_04bbda7d155b1a4623ff316714812d62);
+            
+        
+
+        circle_marker_0802f2656f9f90b1308f0492053fc1a0.bindPopup(popup_1585bdc17b9eb8f48f9bf7c11728b45d)
+        ;
+
+        
+    
+    
+            circle_marker_0802f2656f9f90b1308f0492053fc1a0.bindTooltip(
+                `<div>
+                     Rank #19 | Score: 52.80 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d69721d9c7161b20469196f8fe61802c = L.circleMarker(
+                [18.531965668182306, 73.87895473143051],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_b166d40dc803ab229633193da1516b71 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f06e86221f6253379da607b18eb83426 = $(`<div id="html_f06e86221f6253379da607b18eb83426" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #20<br>         <b>H3 Cell:</b> 886088502bfffff<br>         <b>PulseScore:</b> 52.61/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #20 with PulseScore 52.61. Mobility score: 14.2/100. Nearest store is 4782 m away, with no store within 500 m. Nearest competitor is 2331 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_b166d40dc803ab229633193da1516b71.setContent(html_f06e86221f6253379da607b18eb83426);
+            
+        
+
+        circle_marker_d69721d9c7161b20469196f8fe61802c.bindPopup(popup_b166d40dc803ab229633193da1516b71)
+        ;
+
+        
+    
+    
+            circle_marker_d69721d9c7161b20469196f8fe61802c.bindTooltip(
+                `<div>
+                     Rank #20 | Score: 52.61 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f37e0eafcc060467ca5967a2b3836afb = L.circleMarker(
+                [18.504316322045515, 73.8626035286199],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_1bf3a360276aab0dc40c773d6cd06328 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_19da2819bb3f5f32fc597fb4dcef34a8 = $(`<div id="html_19da2819bb3f5f32fc597fb4dcef34a8" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #21<br>         <b>H3 Cell:</b> 8860885019fffff<br>         <b>PulseScore:</b> 52.25/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #21 with PulseScore 52.25. Mobility score: 22.5/100. Nearest store is 3703 m away, with no store within 500 m. Nearest competitor is 2993 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_1bf3a360276aab0dc40c773d6cd06328.setContent(html_19da2819bb3f5f32fc597fb4dcef34a8);
+            
+        
+
+        circle_marker_f37e0eafcc060467ca5967a2b3836afb.bindPopup(popup_1bf3a360276aab0dc40c773d6cd06328)
+        ;
+
+        
+    
+    
+            circle_marker_f37e0eafcc060467ca5967a2b3836afb.bindTooltip(
+                `<div>
+                     Rank #21 | Score: 52.25 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_33d0cee41768a3bee2dcebacb36f3299 = L.circleMarker(
+                [18.513201337331488, 73.89030481861924],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_778735455d3d3c96ecad775d34d954c5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_bc4269b9193738b277a1a60d4afe1365 = $(`<div id="html_bc4269b9193738b277a1a60d4afe1365" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #22<br>         <b>H3 Cell:</b> 8860885047fffff<br>         <b>PulseScore:</b> 51.83/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #22 with PulseScore 51.83. Mobility score: 2.9/100. Nearest store is 4240 m away, with no store within 500 m. Nearest competitor is 4024 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_778735455d3d3c96ecad775d34d954c5.setContent(html_bc4269b9193738b277a1a60d4afe1365);
+            
+        
+
+        circle_marker_33d0cee41768a3bee2dcebacb36f3299.bindPopup(popup_778735455d3d3c96ecad775d34d954c5)
+        ;
+
+        
+    
+    
+            circle_marker_33d0cee41768a3bee2dcebacb36f3299.bindTooltip(
+                `<div>
+                     Rank #22 | Score: 51.83 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87af575e565b7bb2b69892569556ac18 = L.circleMarker(
+                [18.5108453338052, 73.86653543784487],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_7c2efe78c9189c560bc19556b9038b7b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f46bf974391f48f6e64b4b6e81ac6bf5 = $(`<div id="html_f46bf974391f48f6e64b4b6e81ac6bf5" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #23<br>         <b>H3 Cell:</b> 886088501dfffff<br>         <b>PulseScore:</b> 51.49/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #23 with PulseScore 51.49. Mobility score: 19.2/100. Nearest store is 4165 m away, with no store within 500 m. Nearest competitor is 2429 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_7c2efe78c9189c560bc19556b9038b7b.setContent(html_f46bf974391f48f6e64b4b6e81ac6bf5);
+            
+        
+
+        circle_marker_87af575e565b7bb2b69892569556ac18.bindPopup(popup_7c2efe78c9189c560bc19556b9038b7b)
+        ;
+
+        
+    
+    
+            circle_marker_87af575e565b7bb2b69892569556ac18.bindTooltip(
+                `<div>
+                     Rank #23 | Score: 51.49 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a11cb3fcd03c8dbc71884970ead92a1 = L.circleMarker(
+                [18.52597253005931, 73.8966296896862],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_198a00bf1de8e780c77220cd3094dd88 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_0b3303166920290fb09af36f4ed475f4 = $(`<div id="html_0b3303166920290fb09af36f4ed475f4" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #24<br>         <b>H3 Cell:</b> 8860885061fffff<br>         <b>PulseScore:</b> 51.28/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #24 with PulseScore 51.28. Mobility score: 0.0/100. Nearest store is 4191 m away, with no store within 500 m. Nearest competitor is 4223 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_198a00bf1de8e780c77220cd3094dd88.setContent(html_0b3303166920290fb09af36f4ed475f4);
+            
+        
+
+        circle_marker_3a11cb3fcd03c8dbc71884970ead92a1.bindPopup(popup_198a00bf1de8e780c77220cd3094dd88)
+        ;
+
+        
+    
+    
+            circle_marker_3a11cb3fcd03c8dbc71884970ead92a1.bindTooltip(
+                `<div>
+                     Rank #24 | Score: 51.28 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a339196d001b4e3f1690bb79a55653b9 = L.circleMarker(
+                [18.531620552381128, 73.88678546141124],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_fc5150712cce0896f38615d8193d9d02 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7d6f8ca96b5ebdcf84931c922305141c = $(`<div id="html_7d6f8ca96b5ebdcf84931c922305141c" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #25<br>         <b>H3 Cell:</b> 8860885029fffff<br>         <b>PulseScore:</b> 50.89/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #25 with PulseScore 50.89. Mobility score: 1.8/100. Nearest store is 4722 m away, with no store within 500 m. Nearest competitor is 3154 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_fc5150712cce0896f38615d8193d9d02.setContent(html_7d6f8ca96b5ebdcf84931c922305141c);
+            
+        
+
+        circle_marker_a339196d001b4e3f1690bb79a55653b9.bindPopup(popup_fc5150712cce0896f38615d8193d9d02)
+        ;
+
+        
+    
+    
+            circle_marker_a339196d001b4e3f1690bb79a55653b9.bindTooltip(
+                `<div>
+                     Rank #25 | Score: 50.89 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be895ad4144f160561395c610bc83008 = L.circleMarker(
+                [18.496895775488664, 73.8579246114614],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_836f94b88edd0e69ce4122b98181ddaf = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a3406bf7b7a5b3dbab60a94de8be92f0 = $(`<div id="html_a3406bf7b7a5b3dbab60a94de8be92f0" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #26<br>         <b>H3 Cell:</b> 88608852a5fffff<br>         <b>PulseScore:</b> 49.19/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #26 with PulseScore 49.19. Mobility score: 20.3/100. Nearest store is 3163 m away, with no store within 500 m. Nearest competitor is 3143 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_836f94b88edd0e69ce4122b98181ddaf.setContent(html_a3406bf7b7a5b3dbab60a94de8be92f0);
+            
+        
+
+        circle_marker_be895ad4144f160561395c610bc83008.bindPopup(popup_836f94b88edd0e69ce4122b98181ddaf)
+        ;
+
+        
+    
+    
+            circle_marker_be895ad4144f160561395c610bc83008.bindTooltip(
+                `<div>
+                     Rank #26 | Score: 49.19 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77a8515c74cb62c53a4d0f8e29d2cdc1 = L.circleMarker(
+                [18.533256671888736, 73.89428004510536],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_86eda28d870326355ef0ed62b79aaa77 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2785f228d4ccd15f8378b98403769e49 = $(`<div id="html_2785f228d4ccd15f8378b98403769e49" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #27<br>         <b>H3 Cell:</b> 8860885067fffff<br>         <b>PulseScore:</b> 49.02/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #27 with PulseScore 49.02. Mobility score: 0.1/100. Nearest store is 3936 m away, with no store within 500 m. Nearest competitor is 3953 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_86eda28d870326355ef0ed62b79aaa77.setContent(html_2785f228d4ccd15f8378b98403769e49);
+            
+        
+
+        circle_marker_77a8515c74cb62c53a4d0f8e29d2cdc1.bindPopup(popup_86eda28d870326355ef0ed62b79aaa77)
+        ;
+
+        
+    
+    
+            circle_marker_77a8515c74cb62c53a4d0f8e29d2cdc1.bindTooltip(
+                `<div>
+                     Rank #27 | Score: 49.02 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_51a17117ef18624d8daa429fddcd798f = L.circleMarker(
+                [18.509192352049126, 73.85157842998615],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_f3eb8044d215f626f63792b0097a6081 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_08d3422fd32a26133c41f4507c6a3488 = $(`<div id="html_08d3422fd32a26133c41f4507c6a3488" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #28<br>         <b>H3 Cell:</b> 8860885013fffff<br>         <b>PulseScore:</b> 48.98/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #28 with PulseScore 48.98. Mobility score: 28.5/100. Nearest store is 3037 m away, with no store within 500 m. Nearest competitor is 2454 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_f3eb8044d215f626f63792b0097a6081.setContent(html_08d3422fd32a26133c41f4507c6a3488);
+            
+        
+
+        circle_marker_51a17117ef18624d8daa429fddcd798f.bindPopup(popup_f3eb8044d215f626f63792b0097a6081)
+        ;
+
+        
+    
+    
+            circle_marker_51a17117ef18624d8daa429fddcd798f.bindTooltip(
+                `<div>
+                     Rank #28 | Score: 48.98 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d2b608bcdb132e737af2db65d45acb85 = L.circleMarker(
+                [18.51720415569539, 73.86318939958431],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_9d25568f4eb221d8da8c4c7fa6d1be0c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_003f6b5c5fc40a5dba173052af13c0be = $(`<div id="html_003f6b5c5fc40a5dba173052af13c0be" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #29<br>         <b>H3 Cell:</b> 8860885015fffff<br>         <b>PulseScore:</b> 48.55/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #29 with PulseScore 48.55. Mobility score: 15.6/100. Nearest store is 4380 m away, with no store within 500 m. Nearest competitor is 1640 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_9d25568f4eb221d8da8c4c7fa6d1be0c.setContent(html_003f6b5c5fc40a5dba173052af13c0be);
+            
+        
+
+        circle_marker_d2b608bcdb132e737af2db65d45acb85.bindPopup(popup_9d25568f4eb221d8da8c4c7fa6d1be0c)
+        ;
+
+        
+    
+    
+            circle_marker_d2b608bcdb132e737af2db65d45acb85.bindTooltip(
+                `<div>
+                     Rank #29 | Score: 48.55 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_403ea4a0272e90e879285fd021f2db6f = L.circleMarker(
+                [18.53196021546477, 73.86458968649994],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_98d52f9a5a3a63db07688a7b3b160f80 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5ed016d4e7676c59fb8ec0a6b30f6c64 = $(`<div id="html_5ed016d4e7676c59fb8ec0a6b30f6c64" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #30<br>         <b>H3 Cell:</b> 8860885031fffff<br>         <b>PulseScore:</b> 48.28/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #30 with PulseScore 48.28. Mobility score: 23.1/100. Nearest store is 4374 m away, with no store within 500 m. Nearest competitor is 825 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_98d52f9a5a3a63db07688a7b3b160f80.setContent(html_5ed016d4e7676c59fb8ec0a6b30f6c64);
+            
+        
+
+        circle_marker_403ea4a0272e90e879285fd021f2db6f.bindPopup(popup_98d52f9a5a3a63db07688a7b3b160f80)
+        ;
+
+        
+    
+    
+            circle_marker_403ea4a0272e90e879285fd021f2db6f.bindTooltip(
+                `<div>
+                     Rank #30 | Score: 48.28 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43e61502cf1136efdff70b4540674e19 = L.circleMarker(
+                [18.535852819957444, 73.90046511397115],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_5c1b559848ff35822cf2e8456ac64c1f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2ca5f37ed077f522ea5d3777c7ffd6bb = $(`<div id="html_2ca5f37ed077f522ea5d3777c7ffd6bb" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #31<br>         <b>H3 Cell:</b> 8860885065fffff<br>         <b>PulseScore:</b> 47.69/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #31 with PulseScore 47.69. Mobility score: 0.0/100. Nearest store is 3226 m away, with no store within 500 m. Nearest competitor is 4630 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_5c1b559848ff35822cf2e8456ac64c1f.setContent(html_2ca5f37ed077f522ea5d3777c7ffd6bb);
+            
+        
+
+        circle_marker_43e61502cf1136efdff70b4540674e19.bindPopup(popup_5c1b559848ff35822cf2e8456ac64c1f)
+        ;
+
+        
+    
+    
+            circle_marker_43e61502cf1136efdff70b4540674e19.bindTooltip(
+                `<div>
+                     Rank #31 | Score: 47.69 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_91d802c5353cc06378db55b680dba06a = L.circleMarker(
+                [18.496167499779663, 73.84407361732949],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_cd7f7a937c33770a4e911a1a3500daef = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_429c78d033916380916ee6b00eb63456 = $(`<div id="html_429c78d033916380916ee6b00eb63456" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #32<br>         <b>H3 Cell:</b> 88608850c9fffff<br>         <b>PulseScore:</b> 47.16/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #32 with PulseScore 47.16. Mobility score: 30.1/100. Nearest store is 2585 m away, with no store within 500 m. Nearest competitor is 2452 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_cd7f7a937c33770a4e911a1a3500daef.setContent(html_429c78d033916380916ee6b00eb63456);
+            
+        
+
+        circle_marker_91d802c5353cc06378db55b680dba06a.bindPopup(popup_cd7f7a937c33770a4e911a1a3500daef)
+        ;
+
+        
+    
+    
+            circle_marker_91d802c5353cc06378db55b680dba06a.bindTooltip(
+                `<div>
+                     Rank #32 | Score: 47.16 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c67af8fec4f49431a51202c9f256176 = L.circleMarker(
+                [18.539065980527617, 73.88213630063807],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_8bee5a18da737c17dc9bc096a4500971 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_aa1d69b7041830379d0e18363a3121a6 = $(`<div id="html_aa1d69b7041830379d0e18363a3121a6" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #33<br>         <b>H3 Cell:</b> 8860885021fffff<br>         <b>PulseScore:</b> 46.76/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #33 with PulseScore 46.76. Mobility score: 0.4/100. Nearest store is 4252 m away, with no store within 500 m. Nearest competitor is 2821 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_8bee5a18da737c17dc9bc096a4500971.setContent(html_aa1d69b7041830379d0e18363a3121a6);
+            
+        
+
+        circle_marker_5c67af8fec4f49431a51202c9f256176.bindPopup(popup_8bee5a18da737c17dc9bc096a4500971)
+        ;
+
+        
+    
+    
+            circle_marker_5c67af8fec4f49431a51202c9f256176.bindTooltip(
+                `<div>
+                     Rank #33 | Score: 46.76 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8bed9ada7126a286eaedd3724910f0a4 = L.circleMarker(
+                [18.50679863586524, 73.8939617326021],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_fa64944139d274c0cb8797e1520f1db5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_651e12b8b25760619f7b62d47dcc65d3 = $(`<div id="html_651e12b8b25760619f7b62d47dcc65d3" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #34<br>         <b>H3 Cell:</b> 8860885041fffff<br>         <b>PulseScore:</b> 46.13/100<br>         <b>Priority:</b> Medium<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #34 with PulseScore 46.13. Mobility score: 0.0/100. Nearest store is 3674 m away, with no store within 500 m. Nearest competitor is 3531 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_fa64944139d274c0cb8797e1520f1db5.setContent(html_651e12b8b25760619f7b62d47dcc65d3);
+            
+        
+
+        circle_marker_8bed9ada7126a286eaedd3724910f0a4.bindPopup(popup_fa64944139d274c0cb8797e1520f1db5)
+        ;
+
+        
+    
+    
+            circle_marker_8bed9ada7126a286eaedd3724910f0a4.bindTooltip(
+                `<div>
+                     Rank #34 | Score: 46.13 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d366546c02b04f35163b5d2f751c229 = L.circleMarker(
+                [18.55642882910786, 73.90206779368354],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_c9d8edfbc69ccca077763bd46e1fdc04 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9bfa81a4063cbdcea534734809eb8f01 = $(`<div id="html_9bfa81a4063cbdcea534734809eb8f01" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #35<br>         <b>H3 Cell:</b> 8860885157fffff<br>         <b>PulseScore:</b> 44.93/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #35 with PulseScore 44.93. Mobility score: 16.3/100. Nearest store is 2718 m away, with no store within 500 m. Nearest competitor is 2989 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_c9d8edfbc69ccca077763bd46e1fdc04.setContent(html_9bfa81a4063cbdcea534734809eb8f01);
+            
+        
+
+        circle_marker_6d366546c02b04f35163b5d2f751c229.bindPopup(popup_c9d8edfbc69ccca077763bd46e1fdc04)
+        ;
+
+        
+    
+    
+            circle_marker_6d366546c02b04f35163b5d2f751c229.bindTooltip(
+                `<div>
+                     Rank #35 | Score: 44.93 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3eda17bbb94795f901bc4dbea706af5e = L.circleMarker(
+                [18.50512403950077, 73.87032345855872],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_6f99e86a50c85a52f6fdd6ecf30309b8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_fef893e9eb0d64b4b347f6272803812b = $(`<div id="html_fef893e9eb0d64b4b347f6272803812b" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #36<br>         <b>H3 Cell:</b> 8860885057fffff<br>         <b>PulseScore:</b> 44.70/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #36 with PulseScore 44.70. Mobility score: 3.2/100. Nearest store is 3429 m away, with no store within 500 m. Nearest competitor is 3176 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_6f99e86a50c85a52f6fdd6ecf30309b8.setContent(html_fef893e9eb0d64b4b347f6272803812b);
+            
+        
+
+        circle_marker_3eda17bbb94795f901bc4dbea706af5e.bindPopup(popup_6f99e86a50c85a52f6fdd6ecf30309b8)
+        ;
+
+        
+    
+    
+            circle_marker_3eda17bbb94795f901bc4dbea706af5e.bindTooltip(
+                `<div>
+                     Rank #36 | Score: 44.70 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d6e7fd06cc696ddca44a71e6d8dc766 = L.circleMarker(
+                [18.538454911618384, 73.87488948258834],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_09e843916656b39b2544ffa3780530ea = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6494eb8190920061ad5d00b65b634b25 = $(`<div id="html_6494eb8190920061ad5d00b65b634b25" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #37<br>         <b>H3 Cell:</b> 8860885023fffff<br>         <b>PulseScore:</b> 44.44/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #37 with PulseScore 44.44. Mobility score: 5.7/100. Nearest store is 3949 m away, with no store within 500 m. Nearest competitor is 2086 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_09e843916656b39b2544ffa3780530ea.setContent(html_6494eb8190920061ad5d00b65b634b25);
+            
+        
+
+        circle_marker_9d6e7fd06cc696ddca44a71e6d8dc766.bindPopup(popup_09e843916656b39b2544ffa3780530ea)
+        ;
+
+        
+    
+    
+            circle_marker_9d6e7fd06cc696ddca44a71e6d8dc766.bindTooltip(
+                `<div>
+                     Rank #37 | Score: 44.44 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45bcf9d85f9a2b692a2cf0e49422eda8 = L.circleMarker(
+                [18.506529767429708, 73.88705633393022],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_0cb1e99cdb8bfe784034226ca98115ba = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_3bf6f799fec6524b123d36ced54bf39a = $(`<div id="html_3bf6f799fec6524b123d36ced54bf39a" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #38<br>         <b>H3 Cell:</b> 8860885043fffff<br>         <b>PulseScore:</b> 44.19/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #38 with PulseScore 44.19. Mobility score: 0.6/100. Nearest store is 3444 m away, with no store within 500 m. Nearest competitor is 3266 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_0cb1e99cdb8bfe784034226ca98115ba.setContent(html_3bf6f799fec6524b123d36ced54bf39a);
+            
+        
+
+        circle_marker_45bcf9d85f9a2b692a2cf0e49422eda8.bindPopup(popup_0cb1e99cdb8bfe784034226ca98115ba)
+        ;
+
+        
+    
+    
+            circle_marker_45bcf9d85f9a2b692a2cf0e49422eda8.bindTooltip(
+                `<div>
+                     Rank #38 | Score: 44.19 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_83ddb549f18b759929f0d4e27ab69d97 = L.circleMarker(
+                [18.54385756366592, 73.90194370852291],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_e4bbbd14d120d806cd13266ea3f8784a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_500c95967d7bf48d7431458530caaa34 = $(`<div id="html_500c95967d7bf48d7431458530caaa34" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #39<br>         <b>H3 Cell:</b> 886088515bfffff<br>         <b>PulseScore:</b> 44.19/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #39 with PulseScore 44.19. Mobility score: 0.0/100. Nearest store is 2738 m away, with no store within 500 m. Nearest competitor is 4357 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_e4bbbd14d120d806cd13266ea3f8784a.setContent(html_500c95967d7bf48d7431458530caaa34);
+            
+        
+
+        circle_marker_83ddb549f18b759929f0d4e27ab69d97.bindPopup(popup_e4bbbd14d120d806cd13266ea3f8784a)
+        ;
+
+        
+    
+    
+            circle_marker_83ddb549f18b759929f0d4e27ab69d97.bindTooltip(
+                `<div>
+                     Rank #39 | Score: 44.19 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_427bb8e12d14fcc9764f6c430ed47729 = L.circleMarker(
+                [18.506617237098137, 73.87979218542016],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_6546fa0ecf287e0f149b744bf76f0f7b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ee7a34b533d34c728a109854074d296d = $(`<div id="html_ee7a34b533d34c728a109854074d296d" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #40<br>         <b>H3 Cell:</b> 8860885055fffff<br>         <b>PulseScore:</b> 44.11/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #40 with PulseScore 44.11. Mobility score: 1.8/100. Nearest store is 3401 m away, with no store within 500 m. Nearest competitor is 3190 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_6546fa0ecf287e0f149b744bf76f0f7b.setContent(html_ee7a34b533d34c728a109854074d296d);
+            
+        
+
+        circle_marker_427bb8e12d14fcc9764f6c430ed47729.bindPopup(popup_6546fa0ecf287e0f149b744bf76f0f7b)
+        ;
+
+        
+    
+    
+            circle_marker_427bb8e12d14fcc9764f6c430ed47729.bindTooltip(
+                `<div>
+                     Rank #40 | Score: 44.11 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47d3c108aec7a31e5850a2408a1b7d08 = L.circleMarker(
+                [18.550074094499497, 73.89824177759],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_3344e9a51444ece9e809324301a63d32 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2912bd90dfac19c142ccddffd5f7aea5 = $(`<div id="html_2912bd90dfac19c142ccddffd5f7aea5" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #41<br>         <b>H3 Cell:</b> 8860885153fffff<br>         <b>PulseScore:</b> 43.86/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #41 with PulseScore 43.86. Mobility score: 0.5/100. Nearest store is 3034 m away, with no store within 500 m. Nearest competitor is 3782 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_3344e9a51444ece9e809324301a63d32.setContent(html_2912bd90dfac19c142ccddffd5f7aea5);
+            
+        
+
+        circle_marker_47d3c108aec7a31e5850a2408a1b7d08.bindPopup(popup_3344e9a51444ece9e809324301a63d32)
+        ;
+
+        
+    
+    
+            circle_marker_47d3c108aec7a31e5850a2408a1b7d08.bindTooltip(
+                `<div>
+                     Rank #41 | Score: 43.86 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a59eedc63a71fe6d502789229fd49048 = L.circleMarker(
+                [18.55698656791998, 73.91580525935086],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_46d25b16eac8e4f35ca989afe9d23789 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a3a2514bcad729c652528491dde1a1de = $(`<div id="html_a3a2514bcad729c652528491dde1a1de" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #42<br>         <b>H3 Cell:</b> 8860885143fffff<br>         <b>PulseScore:</b> 43.48/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #42 with PulseScore 43.48. Mobility score: 34.6/100. Nearest store is 1398 m away, with no store within 500 m. Nearest competitor is 2796 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_46d25b16eac8e4f35ca989afe9d23789.setContent(html_a3a2514bcad729c652528491dde1a1de);
+            
+        
+
+        circle_marker_a59eedc63a71fe6d502789229fd49048.bindPopup(popup_46d25b16eac8e4f35ca989afe9d23789)
+        ;
+
+        
+    
+    
+            circle_marker_a59eedc63a71fe6d502789229fd49048.bindTooltip(
+                `<div>
+                     Rank #42 | Score: 43.48 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_72a3be7d09b3af957002ef0377c00863 = L.circleMarker(
+                [18.516302139649383, 73.85588996379802],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_a9b0aa0f0087058de1bb1aa2ea150591 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e6fc45367fd8a154ae52cb0623d538f9 = $(`<div id="html_e6fc45367fd8a154ae52cb0623d538f9" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #43<br>         <b>H3 Cell:</b> 8860885017fffff<br>         <b>PulseScore:</b> 43.25/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #43 with PulseScore 43.25. Mobility score: 12.3/100. Nearest store is 3609 m away, with no store within 500 m. Nearest competitor is 1603 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_a9b0aa0f0087058de1bb1aa2ea150591.setContent(html_e6fc45367fd8a154ae52cb0623d538f9);
+            
+        
+
+        circle_marker_72a3be7d09b3af957002ef0377c00863.bindPopup(popup_a9b0aa0f0087058de1bb1aa2ea150591)
+        ;
+
+        
+    
+    
+            circle_marker_72a3be7d09b3af957002ef0377c00863.bindTooltip(
+                `<div>
+                     Rank #43 | Score: 43.25 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dad02211596ffaa9df76af5736fa5989 = L.circleMarker(
+                [18.54601129918442, 73.87912466816807],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_6ef5731c79988a3d040cfa5c790272f9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_32c40dd8a59db0efd75c80babebaf401 = $(`<div id="html_32c40dd8a59db0efd75c80babebaf401" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #44<br>         <b>H3 Cell:</b> 8860885027fffff<br>         <b>PulseScore:</b> 42.66/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #44 with PulseScore 42.66. Mobility score: 0.0/100. Nearest store is 3436 m away, with no store within 500 m. Nearest competitor is 2899 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_6ef5731c79988a3d040cfa5c790272f9.setContent(html_32c40dd8a59db0efd75c80babebaf401);
+            
+        
+
+        circle_marker_dad02211596ffaa9df76af5736fa5989.bindPopup(popup_6ef5731c79988a3d040cfa5c790272f9)
+        ;
+
+        
+    
+    
+            circle_marker_dad02211596ffaa9df76af5736fa5989.bindTooltip(
+                `<div>
+                     Rank #44 | Score: 42.66 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_41308f32c0a6fcdc30cecb6aec960b2f = L.circleMarker(
+                [18.53820877383301, 73.86796751474556],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_1dee045a84d4bf7b9d76147e7ad220d9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_34ee59446db3bd5d01bdff1a0b32752d = $(`<div id="html_34ee59446db3bd5d01bdff1a0b32752d" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #45<br>         <b>H3 Cell:</b> 8860885035fffff<br>         <b>PulseScore:</b> 42.57/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #45 with PulseScore 42.57. Mobility score: 9.9/100. Nearest store is 3747 m away, with no store within 500 m. Nearest competitor is 1437 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_1dee045a84d4bf7b9d76147e7ad220d9.setContent(html_34ee59446db3bd5d01bdff1a0b32752d);
+            
+        
+
+        circle_marker_41308f32c0a6fcdc30cecb6aec960b2f.bindPopup(popup_1dee045a84d4bf7b9d76147e7ad220d9)
+        ;
+
+        
+    
+    
+            circle_marker_41308f32c0a6fcdc30cecb6aec960b2f.bindTooltip(
+                `<div>
+                     Rank #45 | Score: 42.57 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23d0dbf5fb923b017f6e478b4562b34b = L.circleMarker(
+                [18.52520423964043, 73.8606763593545],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_95950a8c4bfaed8b7d5ee8a5d96ec54d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_22b6e2f4a7ed06510b66db2e93d2d182 = $(`<div id="html_22b6e2f4a7ed06510b66db2e93d2d182" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #46<br>         <b>H3 Cell:</b> 886088503bfffff<br>         <b>PulseScore:</b> 42.43/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #46 with PulseScore 42.43. Mobility score: 6.6/100. Nearest store is 4428 m away, with no store within 500 m. Nearest competitor is 729 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_95950a8c4bfaed8b7d5ee8a5d96ec54d.setContent(html_22b6e2f4a7ed06510b66db2e93d2d182);
+            
+        
+
+        circle_marker_23d0dbf5fb923b017f6e478b4562b34b.bindPopup(popup_95950a8c4bfaed8b7d5ee8a5d96ec54d)
+        ;
+
+        
+    
+    
+            circle_marker_23d0dbf5fb923b017f6e478b4562b34b.bindTooltip(
+                `<div>
+                     Rank #46 | Score: 42.43 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb0b9274d794a54b5fb7896625c165bf = L.circleMarker(
+                [18.55594185275805, 73.89443101048452],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_bd0e4fd3e531f21099498600d235f69d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6f75a982d244467e16b969149eddd4c8 = $(`<div id="html_6f75a982d244467e16b969149eddd4c8" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #47<br>         <b>H3 Cell:</b> 8860885119fffff<br>         <b>PulseScore:</b> 42.34/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #47 with PulseScore 42.34. Mobility score: 0.3/100. Nearest store is 3059 m away, with no store within 500 m. Nearest competitor is 3338 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_bd0e4fd3e531f21099498600d235f69d.setContent(html_6f75a982d244467e16b969149eddd4c8);
+            
+        
+
+        circle_marker_bb0b9274d794a54b5fb7896625c165bf.bindPopup(popup_bd0e4fd3e531f21099498600d235f69d)
+        ;
+
+        
+    
+    
+            circle_marker_bb0b9274d794a54b5fb7896625c165bf.bindTooltip(
+                `<div>
+                     Rank #47 | Score: 42.34 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98dc9e32d1b4e0c16b90b427fa3d35cf = L.circleMarker(
+                [18.55045718999203, 73.90548000239573],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_9c1791f60b42a22f1ff31e47c6a0a5d9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_445f86949a6b0bff3852244065c52649 = $(`<div id="html_445f86949a6b0bff3852244065c52649" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #48<br>         <b>H3 Cell:</b> 8860885151fffff<br>         <b>PulseScore:</b> 41.37/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #48 with PulseScore 41.37. Mobility score: 6.8/100. Nearest store is 2271 m away, with no store within 500 m. Nearest competitor is 3576 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_9c1791f60b42a22f1ff31e47c6a0a5d9.setContent(html_445f86949a6b0bff3852244065c52649);
+            
+        
+
+        circle_marker_98dc9e32d1b4e0c16b90b427fa3d35cf.bindPopup(popup_9c1791f60b42a22f1ff31e47c6a0a5d9)
+        ;
+
+        
+    
+    
+            circle_marker_98dc9e32d1b4e0c16b90b427fa3d35cf.bindTooltip(
+                `<div>
+                     Rank #48 | Score: 41.37 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3741be9a899c6b227be481c60eaa6bd2 = L.circleMarker(
+                [18.543885111746107, 73.90908305894442],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_22fb590f8e670666b04f4733276b7233 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_0278ca88ecec233fa41e52478d6ae953 = $(`<div id="html_0278ca88ecec233fa41e52478d6ae953" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #49<br>         <b>H3 Cell:</b> 8860885159fffff<br>         <b>PulseScore:</b> 40.28/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #49 with PulseScore 40.28. Mobility score: 0.3/100. Nearest store is 2020 m away, with no store within 500 m. Nearest competitor is 4283 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_22fb590f8e670666b04f4733276b7233.setContent(html_0278ca88ecec233fa41e52478d6ae953);
+            
+        
+
+        circle_marker_3741be9a899c6b227be481c60eaa6bd2.bindPopup(popup_22fb590f8e670666b04f4733276b7233)
+        ;
+
+        
+    
+    
+            circle_marker_3741be9a899c6b227be481c60eaa6bd2.bindTooltip(
+                `<div>
+                     Rank #49 | Score: 40.28 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e054182de62b44ef628da4844a226fe8 = L.circleMarker(
+                [18.498096253127017, 73.86615147732489],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_091c5234d28ce92a3910dc7556fbfa01 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_92b9b81b676beab922b4008198d7f968 = $(`<div id="html_92b9b81b676beab922b4008198d7f968" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #50<br>         <b>H3 Cell:</b> 8860885053fffff<br>         <b>PulseScore:</b> 39.63/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #50 with PulseScore 39.63. Mobility score: 1.3/100. Nearest store is 2919 m away, with no store within 500 m. Nearest competitor is 2677 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_091c5234d28ce92a3910dc7556fbfa01.setContent(html_92b9b81b676beab922b4008198d7f968);
+            
+        
+
+        circle_marker_e054182de62b44ef628da4844a226fe8.bindPopup(popup_091c5234d28ce92a3910dc7556fbfa01)
+        ;
+
+        
+    
+    
+            circle_marker_e054182de62b44ef628da4844a226fe8.bindTooltip(
+                `<div>
+                     Rank #50 | Score: 39.63 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b9af78a6889fa40adbcc9ace7506af9 = L.circleMarker(
+                [18.490538754461408, 73.85444567569041],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_b66bbd3408440e81d593a82d823be527 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_4e844b0ce615cc68a523c8c027ed8820 = $(`<div id="html_4e844b0ce615cc68a523c8c027ed8820" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #51<br>         <b>H3 Cell:</b> 88608852a1fffff<br>         <b>PulseScore:</b> 39.55/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #51 with PulseScore 39.55. Mobility score: 7.7/100. Nearest store is 2372 m away, with no store within 500 m. Nearest competitor is 2826 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_b66bbd3408440e81d593a82d823be527.setContent(html_4e844b0ce615cc68a523c8c027ed8820);
+            
+        
+
+        circle_marker_7b9af78a6889fa40adbcc9ace7506af9.bindPopup(popup_b66bbd3408440e81d593a82d823be527)
+        ;
+
+        
+    
+    
+            circle_marker_7b9af78a6889fa40adbcc9ace7506af9.bindTooltip(
+                `<div>
+                     Rank #51 | Score: 39.55 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6f9013f84b2a6d630d7522f2c9fae02c = L.circleMarker(
+                [18.50832155048771, 73.8440048294676],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_5f47ee26e30d156eff409feeaa0b724c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_076cb9952f1c890aef5916f60466d339 = $(`<div id="html_076cb9952f1c890aef5916f60466d339" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #52<br>         <b>H3 Cell:</b> 88608850c5fffff<br>         <b>PulseScore:</b> 39.31/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #52 with PulseScore 39.31. Mobility score: 9.0/100. Nearest store is 2235 m away, with no store within 500 m. Nearest competitor is 2833 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_5f47ee26e30d156eff409feeaa0b724c.setContent(html_076cb9952f1c890aef5916f60466d339);
+            
+        
+
+        circle_marker_6f9013f84b2a6d630d7522f2c9fae02c.bindPopup(popup_5f47ee26e30d156eff409feeaa0b724c)
+        ;
+
+        
+    
+    
+            circle_marker_6f9013f84b2a6d630d7522f2c9fae02c.bindTooltip(
+                `<div>
+                     Rank #52 | Score: 39.31 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fac4f0d98a2d07e9cbc4d60f16ba5560 = L.circleMarker(
+                [18.544630275903152, 73.87211431973518],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_ce1b4f9258234594dc3a222444fd09b8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7ec8a8ed9851908de13524c0793ecee5 = $(`<div id="html_7ec8a8ed9851908de13524c0793ecee5" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #53<br>         <b>H3 Cell:</b> 88608851c9fffff<br>         <b>PulseScore:</b> 39.20/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #53 with PulseScore 39.20. Mobility score: 0.4/100. Nearest store is 3203 m away, with no store within 500 m. Nearest competitor is 2232 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_ce1b4f9258234594dc3a222444fd09b8.setContent(html_7ec8a8ed9851908de13524c0793ecee5);
+            
+        
+
+        circle_marker_fac4f0d98a2d07e9cbc4d60f16ba5560.bindPopup(popup_ce1b4f9258234594dc3a222444fd09b8)
+        ;
+
+        
+    
+    
+            circle_marker_fac4f0d98a2d07e9cbc4d60f16ba5560.bindTooltip(
+                `<div>
+                     Rank #53 | Score: 39.20 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_150726cbc80b6a5b3020c71944348a84 = L.circleMarker(
+                [18.55077106503689, 73.91243446685068],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_8e5aec8167964af06ce30b7e4478973d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_43caf31f1e469b4dd9a1834a3321c4e5 = $(`<div id="html_43caf31f1e469b4dd9a1834a3321c4e5" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #54<br>         <b>H3 Cell:</b> 886088515dfffff<br>         <b>PulseScore:</b> 38.89/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #54 with PulseScore 38.89. Mobility score: 11.9/100. Nearest store is 1538 m away, with no store within 500 m. Nearest competitor is 3532 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_8e5aec8167964af06ce30b7e4478973d.setContent(html_43caf31f1e469b4dd9a1834a3321c4e5);
+            
+        
+
+        circle_marker_150726cbc80b6a5b3020c71944348a84.bindPopup(popup_8e5aec8167964af06ce30b7e4478973d)
+        ;
+
+        
+    
+    
+            circle_marker_150726cbc80b6a5b3020c71944348a84.bindTooltip(
+                `<div>
+                     Rank #54 | Score: 38.89 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f387f966256b280bd642bfa2a15c6818 = L.circleMarker(
+                [18.500997233558685, 73.88289820295296],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_6e22497fb1ca48a74a46f0d1947925f1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_fa1c352dedc561437dd4b735bb3e5ddf = $(`<div id="html_fa1c352dedc561437dd4b735bb3e5ddf" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #55<br>         <b>H3 Cell:</b> 886088505dfffff<br>         <b>PulseScore:</b> 38.11/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #55 with PulseScore 38.11. Mobility score: 0.0/100. Nearest store is 2779 m away, with no store within 500 m. Nearest competitor is 2583 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_6e22497fb1ca48a74a46f0d1947925f1.setContent(html_fa1c352dedc561437dd4b735bb3e5ddf);
+            
+        
+
+        circle_marker_f387f966256b280bd642bfa2a15c6818.bindPopup(popup_6e22497fb1ca48a74a46f0d1947925f1)
+        ;
+
+        
+    
+    
+            circle_marker_f387f966256b280bd642bfa2a15c6818.bindTooltip(
+                `<div>
+                     Rank #55 | Score: 38.11 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_64b783acd57ccfa30e0a0bbed2f2fb3a = L.circleMarker(
+                [18.537767052907256, 73.86100624135554],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_7c3e094d9fabf2c25bff36bfc4094e14 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_23689d7b44fe957bd260eca1a905f91d = $(`<div id="html_23689d7b44fe957bd260eca1a905f91d" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #56<br>         <b>H3 Cell:</b> 8860885037fffff<br>         <b>PulseScore:</b> 37.58/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #56 with PulseScore 37.58. Mobility score: 1.8/100. Nearest store is 3703 m away, with no store within 500 m. Nearest competitor is 900 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_7c3e094d9fabf2c25bff36bfc4094e14.setContent(html_23689d7b44fe957bd260eca1a905f91d);
+            
+        
+
+        circle_marker_64b783acd57ccfa30e0a0bbed2f2fb3a.bindPopup(popup_7c3e094d9fabf2c25bff36bfc4094e14)
+        ;
+
+        
+    
+    
+            circle_marker_64b783acd57ccfa30e0a0bbed2f2fb3a.bindTooltip(
+                `<div>
+                     Rank #56 | Score: 37.58 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6fcdd2b7e6deb915ea1ec8edea6da63 = L.circleMarker(
+                [18.56311741841802, 73.89099985135675],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_b6dfa69fb89d55c23593081e733650f2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_3c245f3c588508fd90fe6af15e2f48e9 = $(`<div id="html_3c245f3c588508fd90fe6af15e2f48e9" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #57<br>         <b>H3 Cell:</b> 8860885111fffff<br>         <b>PulseScore:</b> 37.19/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #57 with PulseScore 37.19. Mobility score: 0.0/100. Nearest store is 2392 m away, with no store within 500 m. Nearest competitor is 2891 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_b6dfa69fb89d55c23593081e733650f2.setContent(html_3c245f3c588508fd90fe6af15e2f48e9);
+            
+        
+
+        circle_marker_d6fcdd2b7e6deb915ea1ec8edea6da63.bindPopup(popup_b6dfa69fb89d55c23593081e733650f2)
+        ;
+
+        
+    
+    
+            circle_marker_d6fcdd2b7e6deb915ea1ec8edea6da63.bindTooltip(
+                `<div>
+                     Rank #57 | Score: 37.19 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7a3f9d1401c89dd2996d8ae8d34b8f8 = L.circleMarker(
+                [18.490486620772945, 73.8611971837531],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_7ad20db691f45367979ab7d72ef406ea = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_56041901dec0721726aa0616775af004 = $(`<div id="html_56041901dec0721726aa0616775af004" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #58<br>         <b>H3 Cell:</b> 88608852adfffff<br>         <b>PulseScore:</b> 37.11/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #58 with PulseScore 37.11. Mobility score: 0.6/100. Nearest store is 2649 m away, with no store within 500 m. Nearest competitor is 2427 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_7ad20db691f45367979ab7d72ef406ea.setContent(html_56041901dec0721726aa0616775af004);
+            
+        
+
+        circle_marker_e7a3f9d1401c89dd2996d8ae8d34b8f8.bindPopup(popup_7ad20db691f45367979ab7d72ef406ea)
+        ;
+
+        
+    
+    
+            circle_marker_e7a3f9d1401c89dd2996d8ae8d34b8f8.bindTooltip(
+                `<div>
+                     Rank #58 | Score: 37.11 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6ec744afa44682083987c04dbbc9f02 = L.circleMarker(
+                [18.537828731996377, 73.85414685947492],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_01618b5821954c3247d6ff2947259d03 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7e3e61d6511534bdaab8bdc4a960eead = $(`<div id="html_7e3e61d6511534bdaab8bdc4a960eead" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #59<br>         <b>H3 Cell:</b> 88608851d9fffff<br>         <b>PulseScore:</b> 37.01/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #59 with PulseScore 37.01. Mobility score: 0.1/100. Nearest store is 3747 m away, with no store within 500 m. Nearest competitor is 845 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_01618b5821954c3247d6ff2947259d03.setContent(html_7e3e61d6511534bdaab8bdc4a960eead);
+            
+        
+
+        circle_marker_e6ec744afa44682083987c04dbbc9f02.bindPopup(popup_01618b5821954c3247d6ff2947259d03)
+        ;
+
+        
+    
+    
+            circle_marker_e6ec744afa44682083987c04dbbc9f02.bindTooltip(
+                `<div>
+                     Rank #59 | Score: 37.01 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_233745e8a5fd2ecf199ff587d222be44 = L.circleMarker(
+                [18.50219838622082, 73.84052541098443],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_8a0e56ef2904b206334142e843ce3b52 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_989f5e77aa425318c7ff6cdfa3507ba3 = $(`<div id="html_989f5e77aa425318c7ff6cdfa3507ba3" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #60<br>         <b>H3 Cell:</b> 88608850c1fffff<br>         <b>PulseScore:</b> 36.87/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #60 with PulseScore 36.87. Mobility score: 10.5/100. Nearest store is 1976 m away, with no store within 500 m. Nearest competitor is 2457 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_8a0e56ef2904b206334142e843ce3b52.setContent(html_989f5e77aa425318c7ff6cdfa3507ba3);
+            
+        
+
+        circle_marker_233745e8a5fd2ecf199ff587d222be44.bindPopup(popup_8a0e56ef2904b206334142e843ce3b52)
+        ;
+
+        
+    
+    
+            circle_marker_233745e8a5fd2ecf199ff587d222be44.bindTooltip(
+                `<div>
+                     Rank #60 | Score: 36.87 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_329d4c7029d10c184fa283d928ef43f1 = L.circleMarker(
+                [18.562280909906107, 73.89840625119693],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_239d52ef64a43a3b1e5d85a31a25fd91 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_16e1b6e61a578d6c1b59ab80bf1d9087 = $(`<div id="html_16e1b6e61a578d6c1b59ab80bf1d9087" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #61<br>         <b>H3 Cell:</b> 886088511dfffff<br>         <b>PulseScore:</b> 36.86/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #61 with PulseScore 36.86. Mobility score: 4.1/100. Nearest store is 2308 m away, with no store within 500 m. Nearest competitor is 2519 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_239d52ef64a43a3b1e5d85a31a25fd91.setContent(html_16e1b6e61a578d6c1b59ab80bf1d9087);
+            
+        
+
+        circle_marker_329d4c7029d10c184fa283d928ef43f1.bindPopup(popup_239d52ef64a43a3b1e5d85a31a25fd91)
+        ;
+
+        
+    
+    
+            circle_marker_329d4c7029d10c184fa283d928ef43f1.bindTooltip(
+                `<div>
+                     Rank #61 | Score: 36.86 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2dbcdb4da10d83595606a61fd34bab07 = L.circleMarker(
+                [18.529878450997217, 73.85020632927647],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_177a24bbbe2918d47e0e83d5bbe98b96 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_15a53670523d642f17582e070fe19330 = $(`<div id="html_15a53670523d642f17582e070fe19330" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #62<br>         <b>H3 Cell:</b> 88608850e5fffff<br>         <b>PulseScore:</b> 36.68/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #62 with PulseScore 36.68. Mobility score: 0.0/100. Nearest store is 3778 m away, with no store within 500 m. Nearest competitor is 710 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_177a24bbbe2918d47e0e83d5bbe98b96.setContent(html_15a53670523d642f17582e070fe19330);
+            
+        
+
+        circle_marker_2dbcdb4da10d83595606a61fd34bab07.bindPopup(popup_177a24bbbe2918d47e0e83d5bbe98b96)
+        ;
+
+        
+    
+    
+            circle_marker_2dbcdb4da10d83595606a61fd34bab07.bindTooltip(
+                `<div>
+                     Rank #62 | Score: 36.68 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_458565e3969f4b3e848d1c092c668fe5 = L.circleMarker(
+                [18.52308753544677, 73.85264869146695],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_0febc208efa47f2711bebff377d15dce = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_59492a9576b9c54d27a6511dd6e85c11 = $(`<div id="html_59492a9576b9c54d27a6511dd6e85c11" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #63<br>         <b>H3 Cell:</b> 88608850edfffff<br>         <b>PulseScore:</b> 36.56/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #63 with PulseScore 36.56. Mobility score: 0.3/100. Nearest store is 3566 m away, with no store within 500 m. Nearest competitor is 955 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_0febc208efa47f2711bebff377d15dce.setContent(html_59492a9576b9c54d27a6511dd6e85c11);
+            
+        
+
+        circle_marker_458565e3969f4b3e848d1c092c668fe5.bindPopup(popup_0febc208efa47f2711bebff377d15dce)
+        ;
+
+        
+    
+    
+            circle_marker_458565e3969f4b3e848d1c092c668fe5.bindTooltip(
+                `<div>
+                     Rank #63 | Score: 36.56 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_40d49da80dbda11a9ea87d0796180820 = L.circleMarker(
+                [18.51572928918263, 73.84838060927906],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_26f3ec2e85c69671742e001656de633d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2ec971e64e96379183230fbf976afaba = $(`<div id="html_2ec971e64e96379183230fbf976afaba" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #64<br>         <b>H3 Cell:</b> 88608850e9fffff<br>         <b>PulseScore:</b> 36.50/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #64 with PulseScore 36.50. Mobility score: 1.7/100. Nearest store is 2831 m away, with no store within 500 m. Nearest competitor is 1889 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_26f3ec2e85c69671742e001656de633d.setContent(html_2ec971e64e96379183230fbf976afaba);
+            
+        
+
+        circle_marker_40d49da80dbda11a9ea87d0796180820.bindPopup(popup_26f3ec2e85c69671742e001656de633d)
+        ;
+
+        
+    
+    
+            circle_marker_40d49da80dbda11a9ea87d0796180820.bindTooltip(
+                `<div>
+                     Rank #64 | Score: 36.50 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_efc3f828130199976554cab1357a19fe = L.circleMarker(
+                [18.54446078894389, 73.86436519591697],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_116e84990dbd51e9c2e23ddab70e40e6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d0c76b2a5091133cd0b53874c948ec43 = $(`<div id="html_d0c76b2a5091133cd0b53874c948ec43" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #65<br>         <b>H3 Cell:</b> 88608851cbfffff<br>         <b>PulseScore:</b> 36.25/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #65 with PulseScore 36.25. Mobility score: 0.2/100. Nearest store is 2992 m away, with no store within 500 m. Nearest competitor is 1723 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_116e84990dbd51e9c2e23ddab70e40e6.setContent(html_d0c76b2a5091133cd0b53874c948ec43);
+            
+        
+
+        circle_marker_efc3f828130199976554cab1357a19fe.bindPopup(popup_116e84990dbd51e9c2e23ddab70e40e6)
+        ;
+
+        
+    
+    
+            circle_marker_efc3f828130199976554cab1357a19fe.bindTooltip(
+                `<div>
+                     Rank #65 | Score: 36.25 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9d9d2bb888832f47c2427eb3a28769b = L.circleMarker(
+                [18.490181218317897, 73.84749064291319],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_e459634f3945edd8cba591a4972bb83d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_25747052b6bf4ddbdd7eefce372fe3ae = $(`<div id="html_25747052b6bf4ddbdd7eefce372fe3ae" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #66<br>         <b>H3 Cell:</b> 88608852a3fffff<br>         <b>PulseScore:</b> 35.92/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #66 with PulseScore 35.92. Mobility score: 9.2/100. Nearest store is 2005 m away, with no store within 500 m. Nearest competitor is 2197 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_e459634f3945edd8cba591a4972bb83d.setContent(html_25747052b6bf4ddbdd7eefce372fe3ae);
+            
+        
+
+        circle_marker_f9d9d2bb888832f47c2427eb3a28769b.bindPopup(popup_e459634f3945edd8cba591a4972bb83d)
+        ;
+
+        
+    
+    
+            circle_marker_f9d9d2bb888832f47c2427eb3a28769b.bindTooltip(
+                `<div>
+                     Rank #66 | Score: 35.92 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d7d2768aadf44e94657a76040599cac = L.circleMarker(
+                [18.543937081068453, 73.85482171317612],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_75f8c4dbccf6ee18d695fae104c11a72 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_69db71f2f20a29443eeb8709301b0d5d = $(`<div id="html_69db71f2f20a29443eeb8709301b0d5d" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #67<br>         <b>H3 Cell:</b> 88608851ddfffff<br>         <b>PulseScore:</b> 35.73/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #67 with PulseScore 35.73. Mobility score: 0.0/100. Nearest store is 3065 m away, with no store within 500 m. Nearest competitor is 1490 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_75f8c4dbccf6ee18d695fae104c11a72.setContent(html_69db71f2f20a29443eeb8709301b0d5d);
+            
+        
+
+        circle_marker_5d7d2768aadf44e94657a76040599cac.bindPopup(popup_75f8c4dbccf6ee18d695fae104c11a72)
+        ;
+
+        
+    
+    
+            circle_marker_5d7d2768aadf44e94657a76040599cac.bindTooltip(
+                `<div>
+                     Rank #67 | Score: 35.73 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0665df0c3ce584b86b8cff1f858cd2d2 = L.circleMarker(
+                [18.49783230912233, 73.87516089746308],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_9235148d6ce2c90c1243373a0600080b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_72609db5b884820e65f6a383b16959d0 = $(`<div id="html_72609db5b884820e65f6a383b16959d0" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #68<br>         <b>H3 Cell:</b> 8860885051fffff<br>         <b>PulseScore:</b> 35.58/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #68 with PulseScore 35.58. Mobility score: 0.0/100. Nearest store is 2503 m away, with no store within 500 m. Nearest competitor is 2272 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_9235148d6ce2c90c1243373a0600080b.setContent(html_72609db5b884820e65f6a383b16959d0);
+            
+        
+
+        circle_marker_0665df0c3ce584b86b8cff1f858cd2d2.bindPopup(popup_9235148d6ce2c90c1243373a0600080b)
+        ;
+
+        
+    
+    
+            circle_marker_0665df0c3ce584b86b8cff1f858cd2d2.bindTooltip(
+                `<div>
+                     Rank #68 | Score: 35.58 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6878206842fe135ac2503bd1b0f341b2 = L.circleMarker(
+                [18.54474542952294, 73.91562598225845],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_ec0efeda7ab90cb5c8a1878070abc096 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c19a54a35c8b4d1874b53604b61c29fb = $(`<div id="html_c19a54a35c8b4d1874b53604b61c29fb" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #69<br>         <b>H3 Cell:</b> 8860885337fffff<br>         <b>PulseScore:</b> 35.32/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #69 with PulseScore 35.32. Mobility score: 0.2/100. Nearest store is 1349 m away, with no store within 500 m. Nearest competitor is 3963 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_ec0efeda7ab90cb5c8a1878070abc096.setContent(html_c19a54a35c8b4d1874b53604b61c29fb);
+            
+        
+
+        circle_marker_6878206842fe135ac2503bd1b0f341b2.bindPopup(popup_ec0efeda7ab90cb5c8a1878070abc096)
+        ;
+
+        
+    
+    
+            circle_marker_6878206842fe135ac2503bd1b0f341b2.bindTooltip(
+                `<div>
+                     Rank #69 | Score: 35.32 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df0ad89e3ef1e802c56d3f0b3eac8791 = L.circleMarker(
+                [18.55073947525167, 73.86588449995277],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_9a1703b0a1e594698a12ba5a50e67443 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_0b8a158408fdcdfd16f312773d526105 = $(`<div id="html_0b8a158408fdcdfd16f312773d526105" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #70<br>         <b>H3 Cell:</b> 88608851c1fffff<br>         <b>PulseScore:</b> 35.27/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #70 with PulseScore 35.27. Mobility score: 0.0/100. Nearest store is 2342 m away, with no store within 500 m. Nearest competitor is 2424 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_9a1703b0a1e594698a12ba5a50e67443.setContent(html_0b8a158408fdcdfd16f312773d526105);
+            
+        
+
+        circle_marker_df0ad89e3ef1e802c56d3f0b3eac8791.bindPopup(popup_9a1703b0a1e594698a12ba5a50e67443)
+        ;
+
+        
+    
+    
+            circle_marker_df0ad89e3ef1e802c56d3f0b3eac8791.bindTooltip(
+                `<div>
+                     Rank #70 | Score: 35.27 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bd49a8f36418439c2fcbc26cb3793a39 = L.circleMarker(
+                [18.56874719528725, 73.90894578449],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_aea8ea8c93343cafc1c55415415beb03 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_01e0f9c36f78a508b2c3bbfd7299914c = $(`<div id="html_01e0f9c36f78a508b2c3bbfd7299914c" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #71<br>         <b>H3 Cell:</b> 8860885101fffff<br>         <b>PulseScore:</b> 35.02/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #71 with PulseScore 35.02. Mobility score: 15.6/100. Nearest store is 1862 m away, with no store within 500 m. Nearest competitor is 1519 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_aea8ea8c93343cafc1c55415415beb03.setContent(html_01e0f9c36f78a508b2c3bbfd7299914c);
+            
+        
+
+        circle_marker_bd49a8f36418439c2fcbc26cb3793a39.bindPopup(popup_aea8ea8c93343cafc1c55415415beb03)
+        ;
+
+        
+    
+    
+            circle_marker_bd49a8f36418439c2fcbc26cb3793a39.bindTooltip(
+                `<div>
+                     Rank #71 | Score: 35.02 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9070c83d90334b6fe17cd5fc4eb1418 = L.circleMarker(
+                [18.521846108854568, 73.84527034676611],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_4d42e34c8464d0bffd71409e36340083 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_940ed3470f3e51e326b1dfc69c7f08bb = $(`<div id="html_940ed3470f3e51e326b1dfc69c7f08bb" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #72<br>         <b>H3 Cell:</b> 88608850e1fffff<br>         <b>PulseScore:</b> 34.77/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #72 with PulseScore 34.77. Mobility score: 0.0/100. Nearest store is 2826 m away, with no store within 500 m. Nearest competitor is 1570 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_4d42e34c8464d0bffd71409e36340083.setContent(html_940ed3470f3e51e326b1dfc69c7f08bb);
+            
+        
+
+        circle_marker_f9070c83d90334b6fe17cd5fc4eb1418.bindPopup(popup_4d42e34c8464d0bffd71409e36340083)
+        ;
+
+        
+    
+    
+            circle_marker_f9070c83d90334b6fe17cd5fc4eb1418.bindTooltip(
+                `<div>
+                     Rank #72 | Score: 34.77 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d4388cccee5ff94d521f67ad6534650 = L.circleMarker(
+                [18.569204399799368, 73.91585306192258],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_973f630eca5fec55ab22d90b0ce6d01f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_eeaf247ab41ee90dd24aeae2834b04d4 = $(`<div id="html_eeaf247ab41ee90dd24aeae2834b04d4" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #73<br>         <b>H3 Cell:</b> 886088510dfffff<br>         <b>PulseScore:</b> 34.33/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #73 with PulseScore 34.33. Mobility score: 6.2/100. Nearest store is 2294 m away, with no store within 500 m. Nearest competitor is 1618 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_973f630eca5fec55ab22d90b0ce6d01f.setContent(html_eeaf247ab41ee90dd24aeae2834b04d4);
+            
+        
+
+        circle_marker_0d4388cccee5ff94d521f67ad6534650.bindPopup(popup_973f630eca5fec55ab22d90b0ce6d01f)
+        ;
+
+        
+    
+    
+            circle_marker_0d4388cccee5ff94d521f67ad6534650.bindTooltip(
+                `<div>
+                     Rank #73 | Score: 34.33 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_286a4b551ffdcd0b756fc996c4152337 = L.circleMarker(
+                [18.531563029715425, 73.85739499617708],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_4fd5cde4128ef9b8dc76d827edec0087 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d32037a3848c66f1522bd4ec076834d8 = $(`<div id="html_d32037a3848c66f1522bd4ec076834d8" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #74<br>         <b>H3 Cell:</b> 8860885033fffff<br>         <b>PulseScore:</b> 34.22/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #74 with PulseScore 34.22. Mobility score: 1.2/100. Nearest store is 4400 m away, with no store within 500 m. Nearest competitor is 112 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_4fd5cde4128ef9b8dc76d827edec0087.setContent(html_d32037a3848c66f1522bd4ec076834d8);
+            
+        
+
+        circle_marker_286a4b551ffdcd0b756fc996c4152337.bindPopup(popup_4fd5cde4128ef9b8dc76d827edec0087)
+        ;
+
+        
+    
+    
+            circle_marker_286a4b551ffdcd0b756fc996c4152337.bindTooltip(
+                `<div>
+                     Rank #74 | Score: 34.22 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3453b8140518aec35cf6f76883413be5 = L.circleMarker(
+                [18.48356152879334, 73.85761941945925],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_1d3ea22753f932c2edb214e788e6909a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_952cabce3d74d5922b1d5602624ef27e = $(`<div id="html_952cabce3d74d5922b1d5602624ef27e" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #75<br>         <b>H3 Cell:</b> 88608852a9fffff<br>         <b>PulseScore:</b> 33.87/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #75 with PulseScore 33.87. Mobility score: 0.0/100. Nearest store is 2056 m away, with no store within 500 m. Nearest competitor is 2444 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_1d3ea22753f932c2edb214e788e6909a.setContent(html_952cabce3d74d5922b1d5602624ef27e);
+            
+        
+
+        circle_marker_3453b8140518aec35cf6f76883413be5.bindPopup(popup_1d3ea22753f932c2edb214e788e6909a)
+        ;
+
+        
+    
+    
+            circle_marker_3453b8140518aec35cf6f76883413be5.bindTooltip(
+                `<div>
+                     Rank #75 | Score: 33.87 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a2e4b93398b3c7b028b25df16cf9cbbb = L.circleMarker(
+                [18.51611849754097, 73.84086334969537],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_1afd0cd7d79b40b49154b610b36c7d56 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7758a0bca40053cd50b2e703014f97f2 = $(`<div id="html_7758a0bca40053cd50b2e703014f97f2" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #76<br>         <b>H3 Cell:</b> 88608850ebfffff<br>         <b>PulseScore:</b> 33.78/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #76 with PulseScore 33.78. Mobility score: 0.1/100. Nearest store is 2108 m away, with no store within 500 m. Nearest competitor is 2340 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_1afd0cd7d79b40b49154b610b36c7d56.setContent(html_7758a0bca40053cd50b2e703014f97f2);
+            
+        
+
+        circle_marker_a2e4b93398b3c7b028b25df16cf9cbbb.bindPopup(popup_1afd0cd7d79b40b49154b610b36c7d56)
+        ;
+
+        
+    
+    
+            circle_marker_a2e4b93398b3c7b028b25df16cf9cbbb.bindTooltip(
+                `<div>
+                     Rank #76 | Score: 33.78 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7036b31715f6cc43e3a4e3dcb071538d = L.circleMarker(
+                [18.563312051485028, 73.91936955635074],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_5860ce7adde02bbafa3a221934e756bb = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d71e37dc5710c61b7d4a1e77c902943a = $(`<div id="html_d71e37dc5710c61b7d4a1e77c902943a" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #77<br>         <b>H3 Cell:</b> 8860885147fffff<br>         <b>PulseScore:</b> 33.45/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #77 with PulseScore 33.45. Mobility score: 9.9/100. Nearest store is 1658 m away, with no store within 500 m. Nearest competitor is 2016 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_5860ce7adde02bbafa3a221934e756bb.setContent(html_d71e37dc5710c61b7d4a1e77c902943a);
+            
+        
+
+        circle_marker_7036b31715f6cc43e3a4e3dcb071538d.bindPopup(popup_5860ce7adde02bbafa3a221934e756bb)
+        ;
+
+        
+    
+    
+            circle_marker_7036b31715f6cc43e3a4e3dcb071538d.bindTooltip(
+                `<div>
+                     Rank #77 | Score: 33.45 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a168105f67072d7b6b8edb61000e7a50 = L.circleMarker(
+                [18.49581014842276, 73.83682019952661],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_b8c68538ac580db7d27d34edd182dc64 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6c96f9f28ea1a2d02e4a7cae9fa45487 = $(`<div id="html_6c96f9f28ea1a2d02e4a7cae9fa45487" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #78<br>         <b>H3 Cell:</b> 88608850cbfffff<br>         <b>PulseScore:</b> 32.55/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #78 with PulseScore 32.55. Mobility score: 1.5/100. Nearest store is 2004 m away, with no store within 500 m. Nearest competitor is 2007 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_b8c68538ac580db7d27d34edd182dc64.setContent(html_6c96f9f28ea1a2d02e4a7cae9fa45487);
+            
+        
+
+        circle_marker_a168105f67072d7b6b8edb61000e7a50.bindPopup(popup_b8c68538ac580db7d27d34edd182dc64)
+        ;
+
+        
+    
+    
+            circle_marker_a168105f67072d7b6b8edb61000e7a50.bindTooltip(
+                `<div>
+                     Rank #78 | Score: 32.55 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea9d5289d176f6995112f468ce40b37d = L.circleMarker(
+                [18.567500776979625, 73.89484926193906],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_5920ef39a03755db74f96cd12a6b2d8c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7018f1395470710245d8c9ab2f05b66b = $(`<div id="html_7018f1395470710245d8c9ab2f05b66b" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #79<br>         <b>H3 Cell:</b> 8860885115fffff<br>         <b>PulseScore:</b> 31.88/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #79 with PulseScore 31.88. Mobility score: 0.1/100. Nearest store is 1796 m away, with no store within 500 m. Nearest competitor is 2257 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_5920ef39a03755db74f96cd12a6b2d8c.setContent(html_7018f1395470710245d8c9ab2f05b66b);
+            
+        
+
+        circle_marker_ea9d5289d176f6995112f468ce40b37d.bindPopup(popup_5920ef39a03755db74f96cd12a6b2d8c)
+        ;
+
+        
+    
+    
+            circle_marker_ea9d5289d176f6995112f468ce40b37d.bindTooltip(
+                `<div>
+                     Rank #79 | Score: 31.88 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_779b4762b3662383c3d0eb7c538c0777 = L.circleMarker(
+                [18.574707953354853, 73.92008013806681],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_984369018a53859d024a4ac2feb7781c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_25ac07e76dafd9b02e3f5a30dcb28879 = $(`<div id="html_25ac07e76dafd9b02e3f5a30dcb28879" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #80<br>         <b>H3 Cell:</b> 8860885163fffff<br>         <b>PulseScore:</b> 31.30/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #80 with PulseScore 31.30. Mobility score: 0.0/100. Nearest store is 2341 m away, with no store within 500 m. Nearest competitor is 1302 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_984369018a53859d024a4ac2feb7781c.setContent(html_25ac07e76dafd9b02e3f5a30dcb28879);
+            
+        
+
+        circle_marker_779b4762b3662383c3d0eb7c538c0777.bindPopup(popup_984369018a53859d024a4ac2feb7781c)
+        ;
+
+        
+    
+    
+            circle_marker_779b4762b3662383c3d0eb7c538c0777.bindTooltip(
+                `<div>
+                     Rank #80 | Score: 31.30 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fca4367f29dad6e9e540949fe2dc3964 = L.circleMarker(
+                [18.568548014593155, 73.90186174649315],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_eb417355e0ba6e248842a57b9ccb21b6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f3c6e2e1c8bd574b20e1ffba7f6f9ae0 = $(`<div id="html_f3c6e2e1c8bd574b20e1ffba7f6f9ae0" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #81<br>         <b>H3 Cell:</b> 8860885103fffff<br>         <b>PulseScore:</b> 30.45/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #81 with PulseScore 30.45. Mobility score: 3.9/100. Nearest store is 1623 m away, with no store within 500 m. Nearest competitor is 1733 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_eb417355e0ba6e248842a57b9ccb21b6.setContent(html_f3c6e2e1c8bd574b20e1ffba7f6f9ae0);
+            
+        
+
+        circle_marker_fca4367f29dad6e9e540949fe2dc3964.bindPopup(popup_eb417355e0ba6e248842a57b9ccb21b6)
+        ;
+
+        
+    
+    
+            circle_marker_fca4367f29dad6e9e540949fe2dc3964.bindTooltip(
+                `<div>
+                     Rank #81 | Score: 30.45 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e29f5ecbf9e40b4aacf2ae0b9a81c851 = L.circleMarker(
+                [18.56983559242417, 73.92317041340537],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_37dddc12a1b3d4af3fa6ce583e9d61fe = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b93790600bebca3204baf02eb747f983 = $(`<div id="html_b93790600bebca3204baf02eb747f983" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #82<br>         <b>H3 Cell:</b> 886088516bfffff<br>         <b>PulseScore:</b> 30.42/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #82 with PulseScore 30.42. Mobility score: 0.2/100. Nearest store is 2212 m away, with no store within 500 m. Nearest competitor is 1225 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_37dddc12a1b3d4af3fa6ce583e9d61fe.setContent(html_b93790600bebca3204baf02eb747f983);
+            
+        
+
+        circle_marker_e29f5ecbf9e40b4aacf2ae0b9a81c851.bindPopup(popup_37dddc12a1b3d4af3fa6ce583e9d61fe)
+        ;
+
+        
+    
+    
+            circle_marker_e29f5ecbf9e40b4aacf2ae0b9a81c851.bindTooltip(
+                `<div>
+                     Rank #82 | Score: 30.42 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c91a22f0b0da9bc4169413042f103f9e = L.circleMarker(
+                [18.50816342001424, 73.83675318204266],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_b0db2d921f6eaf90e59cc34d310a6418 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8fa9373d047852db29f8bced461797d1 = $(`<div id="html_8fa9373d047852db29f8bced461797d1" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #83<br>         <b>H3 Cell:</b> 88608850c7fffff<br>         <b>PulseScore:</b> 30.31/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #83 with PulseScore 30.31. Mobility score: 0.5/100. Nearest store is 1471 m away, with no store within 500 m. Nearest competitor is 2339 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_b0db2d921f6eaf90e59cc34d310a6418.setContent(html_8fa9373d047852db29f8bced461797d1);
+            
+        
+
+        circle_marker_c91a22f0b0da9bc4169413042f103f9e.bindPopup(popup_b0db2d921f6eaf90e59cc34d310a6418)
+        ;
+
+        
+    
+    
+            circle_marker_c91a22f0b0da9bc4169413042f103f9e.bindTooltip(
+                `<div>
+                     Rank #83 | Score: 30.31 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11bc2883a3a45902de9e8826b986e035 = L.circleMarker(
+                [18.551063968978163, 73.91957580195023],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_886cab835e935ef372b16a1155c74a0a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_3e58b3876e822a91c6b02467de013161 = $(`<div id="html_3e58b3876e822a91c6b02467de013161" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #84<br>         <b>H3 Cell:</b> 886088514bfffff<br>         <b>PulseScore:</b> 30.19/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #84 with PulseScore 30.19. Mobility score: 2.1/100. Nearest store is 789 m away, with no store within 500 m. Nearest competitor is 3150 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_886cab835e935ef372b16a1155c74a0a.setContent(html_3e58b3876e822a91c6b02467de013161);
+            
+        
+
+        circle_marker_11bc2883a3a45902de9e8826b986e035.bindPopup(popup_886cab835e935ef372b16a1155c74a0a)
+        ;
+
+        
+    
+    
+            circle_marker_11bc2883a3a45902de9e8826b986e035.bindTooltip(
+                `<div>
+                     Rank #84 | Score: 30.19 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53e43ede2674bfa32f1faf0b16f43932 = L.circleMarker(
+                [18.48973609535224, 73.84048269359427],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_15a57e88366311c3c87ce24a7e5f9077 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d74280f403c8c3d666f6b741a7d5876a = $(`<div id="html_d74280f403c8c3d666f6b741a7d5876a" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #85<br>         <b>H3 Cell:</b> 88608852b5fffff<br>         <b>PulseScore:</b> 30.07/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #85 with PulseScore 30.07. Mobility score: 1.0/100. Nearest store is 1861 m away, with no store within 500 m. Nearest competitor is 1648 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_15a57e88366311c3c87ce24a7e5f9077.setContent(html_d74280f403c8c3d666f6b741a7d5876a);
+            
+        
+
+        circle_marker_53e43ede2674bfa32f1faf0b16f43932.bindPopup(popup_15a57e88366311c3c87ce24a7e5f9077)
+        ;
+
+        
+    
+    
+            circle_marker_53e43ede2674bfa32f1faf0b16f43932.bindTooltip(
+                `<div>
+                     Rank #85 | Score: 30.07 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1df85eeaa73f5223edfd4e37bfe573d6 = L.circleMarker(
+                [18.483814470522656, 73.85063852345924],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_c8e3074ac1aa6577d10443585b8406ae = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c0c458728e696e4dc593291a170dfd0d = $(`<div id="html_c0c458728e696e4dc593291a170dfd0d" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #86<br>         <b>H3 Cell:</b> 88608852abfffff<br>         <b>PulseScore:</b> 29.90/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #86 with PulseScore 29.90. Mobility score: 0.3/100. Nearest store is 1532 m away, with no store within 500 m. Nearest competitor is 2149 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_c8e3074ac1aa6577d10443585b8406ae.setContent(html_c0c458728e696e4dc593291a170dfd0d);
+            
+        
+
+        circle_marker_1df85eeaa73f5223edfd4e37bfe573d6.bindPopup(popup_c8e3074ac1aa6577d10443585b8406ae)
+        ;
+
+        
+    
+    
+            circle_marker_1df85eeaa73f5223edfd4e37bfe573d6.bindTooltip(
+                `<div>
+                     Rank #86 | Score: 29.90 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebb3c77717ffece679864e714dbb5339 = L.circleMarker(
+                [18.48946054533669, 73.83251395932072],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_7133032931b734390ab05f6a8b7169f5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b648d275b885d6dd14ff613503984f45 = $(`<div id="html_b648d275b885d6dd14ff613503984f45" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #87<br>         <b>H3 Cell:</b> 88608852b7fffff<br>         <b>PulseScore:</b> 29.87/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #87 with PulseScore 29.87. Mobility score: 0.0/100. Nearest store is 2062 m away, with no store within 500 m. Nearest competitor is 1309 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_7133032931b734390ab05f6a8b7169f5.setContent(html_b648d275b885d6dd14ff613503984f45);
+            
+        
+
+        circle_marker_ebb3c77717ffece679864e714dbb5339.bindPopup(popup_7133032931b734390ab05f6a8b7169f5)
+        ;
+
+        
+    
+    
+            circle_marker_ebb3c77717ffece679864e714dbb5339.bindTooltip(
+                `<div>
+                     Rank #87 | Score: 29.87 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e185204f952f2201f14fcd4c19d445f8 = L.circleMarker(
+                [18.557184702825847, 73.92303394004144],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_89b0581303f83c86c5058923df6b46c2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9e7c9ae8de8a1800782d28db97ee7da0 = $(`<div id="html_9e7c9ae8de8a1800782d28db97ee7da0" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #88<br>         <b>H3 Cell:</b> 8860885141fffff<br>         <b>PulseScore:</b> 27.69/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #88 with PulseScore 27.69. Mobility score: 1.5/100. Nearest store is 875 m away, with no store within 500 m. Nearest competitor is 2379 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_89b0581303f83c86c5058923df6b46c2.setContent(html_9e7c9ae8de8a1800782d28db97ee7da0);
+            
+        
+
+        circle_marker_e185204f952f2201f14fcd4c19d445f8.bindPopup(popup_89b0581303f83c86c5058923df6b46c2)
+        ;
+
+        
+    
+    
+            circle_marker_e185204f952f2201f14fcd4c19d445f8.bindTooltip(
+                `<div>
+                     Rank #88 | Score: 27.69 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7ec61167725dffa76165e249c10e7af = L.circleMarker(
+                [18.5643144867116, 73.926795132264],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_526f11732662ab322be8d5788ddd02ea = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_89d42896b3fa624a41213b2ac31857ae = $(`<div id="html_89d42896b3fa624a41213b2ac31857ae" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #89<br>         <b>H3 Cell:</b> 8860885145fffff<br>         <b>PulseScore:</b> 27.65/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #89 with PulseScore 27.65. Mobility score: 0.1/100. Nearest store is 1561 m away, with no store within 500 m. Nearest competitor is 1494 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_526f11732662ab322be8d5788ddd02ea.setContent(html_89d42896b3fa624a41213b2ac31857ae);
+            
+        
+
+        circle_marker_e7ec61167725dffa76165e249c10e7af.bindPopup(popup_526f11732662ab322be8d5788ddd02ea)
+        ;
+
+        
+    
+    
+            circle_marker_e7ec61167725dffa76165e249c10e7af.bindTooltip(
+                `<div>
+                     Rank #89 | Score: 27.65 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c3ceb679de67d5bd3a08eef19eb1b63 = L.circleMarker(
+                [18.50182714702093, 73.83313190945096],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_e1d9d9657ef5a3f46a214da081f7cfe1 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5532696979f22ae3e5e26aba9f6afeea = $(`<div id="html_5532696979f22ae3e5e26aba9f6afeea" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #90<br>         <b>H3 Cell:</b> 88608850c3fffff<br>         <b>PulseScore:</b> 26.93/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #90 with PulseScore 26.93. Mobility score: 0.1/100. Nearest store is 1286 m away, with no store within 500 m. Nearest competitor is 1694 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_e1d9d9657ef5a3f46a214da081f7cfe1.setContent(html_5532696979f22ae3e5e26aba9f6afeea);
+            
+        
+
+        circle_marker_9c3ceb679de67d5bd3a08eef19eb1b63.bindPopup(popup_e1d9d9657ef5a3f46a214da081f7cfe1)
+        ;
+
+        
+    
+    
+            circle_marker_9c3ceb679de67d5bd3a08eef19eb1b63.bindTooltip(
+                `<div>
+                     Rank #90 | Score: 26.93 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5a75ad056040c0e333f0a65a6dc5bf5 = L.circleMarker(
+                [18.575273667731764, 73.91291588820947],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_33eddb72a856a798472a0055b666268a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9d0d82bce662b106beacfa34c48a84a3 = $(`<div id="html_9d0d82bce662b106beacfa34c48a84a3" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #91<br>         <b>H3 Cell:</b> 8860885105fffff<br>         <b>PulseScore:</b> 26.30/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #91 with PulseScore 26.30. Mobility score: 0.5/100. Nearest store is 1640 m away, with no store within 500 m. Nearest competitor is 875 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_33eddb72a856a798472a0055b666268a.setContent(html_9d0d82bce662b106beacfa34c48a84a3);
+            
+        
+
+        circle_marker_c5a75ad056040c0e333f0a65a6dc5bf5.bindPopup(popup_33eddb72a856a798472a0055b666268a)
+        ;
+
+        
+    
+    
+            circle_marker_c5a75ad056040c0e333f0a65a6dc5bf5.bindTooltip(
+                `<div>
+                     Rank #91 | Score: 26.30 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d208547861a1e9e8389f649c0a2a0967 = L.circleMarker(
+                [18.48306196773272, 73.84318119554271],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_4d63a901ebb2501806dcdc7afa5273e4 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_91886a3c5f561ce6d432de9e3da54193 = $(`<div id="html_91886a3c5f561ce6d432de9e3da54193" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #92<br>         <b>H3 Cell:</b> 88608852bdfffff<br>         <b>PulseScore:</b> 25.00/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Fashion<br>         <hr>         <b>Explanation:</b><br>         Ranked #92 with PulseScore 25.00. Mobility score: 0.1/100. Nearest store is 1127 m away, with no store within 500 m. Nearest competitor is 1386 m away. Fashion is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_4d63a901ebb2501806dcdc7afa5273e4.setContent(html_91886a3c5f561ce6d432de9e3da54193);
+            
+        
+
+        circle_marker_d208547861a1e9e8389f649c0a2a0967.bindPopup(popup_4d63a901ebb2501806dcdc7afa5273e4)
+        ;
+
+        
+    
+    
+            circle_marker_d208547861a1e9e8389f649c0a2a0967.bindTooltip(
+                `<div>
+                     Rank #92 | Score: 25.00 | Fashion
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f1c16b3c8c8c66714eac7087c0e81f8 = L.circleMarker(
+                [18.574758871191705, 73.89823266312638],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_21db711b70deacea6a7a7916a691a741 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_79582180bb0a7802e6800da151a700fc = $(`<div id="html_79582180bb0a7802e6800da151a700fc" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #93<br>         <b>H3 Cell:</b> 8860885139fffff<br>         <b>PulseScore:</b> 24.48/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #93 with PulseScore 24.48. Mobility score: 0.0/100. Nearest store is 929 m away, with no store within 500 m. Nearest competitor is 1451 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_21db711b70deacea6a7a7916a691a741.setContent(html_79582180bb0a7802e6800da151a700fc);
+            
+        
+
+        circle_marker_8f1c16b3c8c8c66714eac7087c0e81f8.bindPopup(popup_21db711b70deacea6a7a7916a691a741)
+        ;
+
+        
+    
+    
+            circle_marker_8f1c16b3c8c8c66714eac7087c0e81f8.bindTooltip(
+                `<div>
+                     Rank #93 | Score: 24.48 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_624c708942eac58cf60f3cd23086dd85 = L.circleMarker(
+                [18.57514068759616, 73.90491189874096],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+        var popup_99af82b64be2f22646480f36ef9d3db9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ba1d1c852b85832c53180793a0c0940c = $(`<div id="html_ba1d1c852b85832c53180793a0c0940c" style="width: 100.0%; height: 100.0%;">     <div style="width:280px">         <h4>GeoPulse Recommendation</h4>         <b>Rank:</b> #94<br>         <b>H3 Cell:</b> 8860885107fffff<br>         <b>PulseScore:</b> 23.31/100<br>         <b>Priority:</b> Low<br>         <b>Recommended Category:</b>         Lifestyle<br>         <hr>         <b>Explanation:</b><br>         Ranked #94 with PulseScore 23.31. Mobility score: 0.3/100. Nearest store is 1034 m away, with no store within 500 m. Nearest competitor is 935 m away. Lifestyle is missing within 2 km and is the selected category based on the market-structure proxy.     </div>     </div>`)[0];
+                popup_99af82b64be2f22646480f36ef9d3db9.setContent(html_ba1d1c852b85832c53180793a0c0940c);
+            
+        
+
+        circle_marker_624c708942eac58cf60f3cd23086dd85.bindPopup(popup_99af82b64be2f22646480f36ef9d3db9)
+        ;
+
+        
+    
+    
+            circle_marker_624c708942eac58cf60f3cd23086dd85.bindTooltip(
+                `<div>
+                     Rank #94 | Score: 23.31 | Lifestyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5243d8907d9866a2df06c219f6592965 = L.marker(
+                [18.51897329834083, 73.87989197389263],
+                {
+}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+            var icon_2ed72c79c3065a7abf86d61ec359a33d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_94963c77573f0a7cf5bc637cdc2f31db = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e7e14b3782209220e2570bddd4e3c0e6 = $(`<div id="html_e7e14b3782209220e2570bddd4e3c0e6" style="width: 100.0%; height: 100.0%;">Top Candidate #1<br>PulseScore: 84.10<br>Category: Lifestyle</div>`)[0];
+                popup_94963c77573f0a7cf5bc637cdc2f31db.setContent(html_e7e14b3782209220e2570bddd4e3c0e6);
+            
+        
+
+        marker_5243d8907d9866a2df06c219f6592965.bindPopup(popup_94963c77573f0a7cf5bc637cdc2f31db)
+        ;
+
+        
+    
+    
+            marker_5243d8907d9866a2df06c219f6592965.bindTooltip(
+                `<div>
+                     TOP CANDIDATE #1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5243d8907d9866a2df06c219f6592965.setIcon(icon_2ed72c79c3065a7abf86d61ec359a33d);
+            
+    
+            var marker_77f87f5324e6038c50b1c8a61b82618e = L.marker(
+                [18.525305623677003, 73.87590983368655],
+                {
+}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+            var icon_3e78bc5528e191bb9ea113e86db15a04 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_adfd78ba88d3bc2ccea73124f87075a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0703f2adef62004324e9d15650c7e4b5 = $(`<div id="html_0703f2adef62004324e9d15650c7e4b5" style="width: 100.0%; height: 100.0%;">Top Candidate #2<br>PulseScore: 72.95<br>Category: Lifestyle</div>`)[0];
+                popup_adfd78ba88d3bc2ccea73124f87075a0.setContent(html_0703f2adef62004324e9d15650c7e4b5);
+            
+        
+
+        marker_77f87f5324e6038c50b1c8a61b82618e.bindPopup(popup_adfd78ba88d3bc2ccea73124f87075a0)
+        ;
+
+        
+    
+    
+            marker_77f87f5324e6038c50b1c8a61b82618e.bindTooltip(
+                `<div>
+                     TOP CANDIDATE #2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_77f87f5324e6038c50b1c8a61b82618e.setIcon(icon_3e78bc5528e191bb9ea113e86db15a04);
+            
+    
+            var marker_3a94527459558d1afd3e984520229f16 = L.marker(
+                [18.52508693991948, 73.88324326924614],
+                {
+}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+            var icon_7c3d77f195590486b379b4e0b6c05380 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b789e242f3bf15b2edf69fa14687f677 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f0ac9590c721075e49ed576d2a3d2dc = $(`<div id="html_3f0ac9590c721075e49ed576d2a3d2dc" style="width: 100.0%; height: 100.0%;">Top Candidate #3<br>PulseScore: 68.30<br>Category: Lifestyle</div>`)[0];
+                popup_b789e242f3bf15b2edf69fa14687f677.setContent(html_3f0ac9590c721075e49ed576d2a3d2dc);
+            
+        
+
+        marker_3a94527459558d1afd3e984520229f16.bindPopup(popup_b789e242f3bf15b2edf69fa14687f677)
+        ;
+
+        
+    
+    
+            marker_3a94527459558d1afd3e984520229f16.bindTooltip(
+                `<div>
+                     TOP CANDIDATE #3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3a94527459558d1afd3e984520229f16.setIcon(icon_7c3d77f195590486b379b4e0b6c05380);
+            
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+        
+    
+            var layer_control_971f1afeb456e9987b1f4232f3246e66_layers = {
+                base_layers : {
+                    "Street Map" : tile_layer_efda165ef9c7f7b2375f0adfa0d83b00,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_971f1afeb456e9987b1f4232f3246e66 = L.control.layers(
+                layer_control_971f1afeb456e9987b1f4232f3246e66_layers.base_layers,
+                layer_control_971f1afeb456e9987b1f4232f3246e66_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_9601bbea647c429d9f80be687ea0e66b);
+
+        
+</script>
+</html>
