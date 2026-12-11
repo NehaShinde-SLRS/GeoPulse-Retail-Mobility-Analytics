@@ -1,0 +1,343 @@
+
+import { useState } from 'react'
+import {
+  Activity, LayoutDashboard, Map, Store, Flame, Target,
+  Bell, Search, Menu, ArrowUpRight, Users, MapPin,
+  TrendingUp, ChevronRight, Zap, CircleDot
+} from 'lucide-react'
+import {
+  ResponsiveContainer, AreaChart, Area, XAxis, YAxis,
+  CartesianGrid, Tooltip, BarChart, Bar
+} from 'recharts'
+import './App.css'
+
+const hourlyData = [
+  { time: '6 AM', mobility: 32 },
+  { time: '8 AM', mobility: 58 },
+  { time: '10 AM', mobility: 72 },
+  { time: '12 PM', mobility: 88 },
+  { time: '2 PM', mobility: 76 },
+  { time: '4 PM', mobility: 95 },
+  { time: '6 PM', mobility: 82 },
+  { time: '8 PM', mobility: 61 },
+  { time: '10 PM', mobility: 38 },
+]
+
+const categoryData = [
+  { category: 'Lifestyle', stores: 6, competitors: 6 },
+  { category: 'Fashion', stores: 5, competitors: 5 },
+  { category: 'Supermarket', stores: 5, competitors: 7 },
+  { category: 'Electronics', stores: 3, competitors: 8 },
+  { category: 'Convenience', stores: 1, competitors: 4 },
+]
+
+const recommendations = [
+  { id: 1, location: 'Zone 01 · H3 8860885001fffff', category: 'Lifestyle', score: 84.10, level: 'High' },
+  { id: 2, location: 'Zone 02 · Retail opportunity', category: 'Fashion', score: 78.40, level: 'High' },
+  { id: 3, location: 'Zone 03 · Mobility corridor', category: 'Supermarket', score: 72.80, level: 'Medium' },
+  { id: 4, location: 'Zone 04 · Growth district', category: 'Electronics', score: 68.20, level: 'Medium' },
+]
+
+const navigation = [
+  { name: 'Overview', icon: LayoutDashboard },
+  { name: 'Mobility Map', icon: Map },
+  { name: 'Store Analytics', icon: Store },
+  { name: 'Hotspots', icon: Flame },
+  { name: 'PulseScore', icon: Target },
+]
+
+function App() {
+  const [activePage, setActivePage] = useState('Overview')
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  return (
+    <div className="app-shell">
+      <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
+        <div className="brand">
+          <div className="brand-mark"><Activity size={23} /></div>
+          <div>
+            <h2>GeoPulse</h2>
+            <span>LOCATION INTELLIGENCE</span>
+          </div>
+        </div>
+
+        <div className="nav-label">WORKSPACE</div>
+        <nav className="navigation">
+          {navigation.map((item) => {
+            const Icon = item.icon
+            return (
+              <button
+                key={item.name}
+                className={`nav-item ${activePage === item.name ? 'active' : ''}`}
+                onClick={() => {
+                  setActivePage(item.name)
+                  setSidebarOpen(false)
+                }}
+              >
+                <Icon size={19} />
+                <span>{item.name}</span>
+                {activePage === item.name && <ChevronRight size={16} />}
+              </button>
+            )
+          })}
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="system-status">
+            <span className="status-dot"></span>
+            <div>
+              <strong>System operational</strong>
+              <small>Analytics engine ready</small>
+            </div>
+          </div>
+          <div className="profile">
+            <div className="avatar">GP</div>
+            <div><strong>GeoPulse Analyst</strong><small>Project workspace</small></div>
+          </div>
+        </div>
+      </aside>
+
+      <main className="main-content">
+        <header className="topbar">
+          <div className="topbar-left">
+            <button className="mobile-menu" onClick={() => setSidebarOpen(!sidebarOpen)}>
+              <Menu size={21} />
+            </button>
+            <div className="breadcrumb">Workspace <ChevronRight size={14} /> <strong>{activePage}</strong></div>
+          </div>
+          <div className="topbar-actions">
+            <div className="search-box"><Search size={17} /><span>Search insights...</span><kbd>⌘ K</kbd></div>
+            <button className="icon-button" aria-label="Notifications"><Bell size={19} /><i></i></button>
+            <div className="top-avatar">GP</div>
+          </div>
+        </header>
+
+        <div className="dashboard">
+          <section className="welcome-row">
+            <div>
+              <div className="eyebrow"><span className="live-dot"></span> GEOINTELLIGENCE PLATFORM</div>
+              <h1>{activePage === 'Overview' ? 'Dashboard Overview' : activePage}</h1>
+              <p>Your city, decoded. Turn location data into smarter business decisions.</p>
+            </div>
+            <div className="date-chip"><Activity size={15} /> Project analytics <span>·</span> Day 16</div>
+          </section>
+
+
+          {activePage === 'Overview' ? (
+            <>
+          <section className="kpi-grid">
+            <div className="kpi-card">
+              <div className="kpi-top"><span>Total retail stores</span><div className="kpi-icon blue"><Store size={19} /></div></div>
+              <div className="kpi-value">20</div>
+              <div className="kpi-foot"><span className="neutral-change">Across 5 categories</span></div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-top"><span>Mobility hotspots</span><div className="kpi-icon orange"><Flame size={19} /></div></div>
+              <div className="kpi-value">6</div>
+              <div className="kpi-foot"><span className="positive-change"><TrendingUp size={13} /> Detected zones</span></div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-top"><span>White-space candidates</span><div className="kpi-icon purple"><MapPin size={19} /></div></div>
+              <div className="kpi-value">94</div>
+              <div className="kpi-foot"><span className="neutral-change">Underserved H3 cells</span></div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-top"><span>Top PulseScore</span><div className="kpi-icon green"><Zap size={19} /></div></div>
+              <div className="kpi-value">84.10<span className="value-unit">/100</span></div>
+              <div className="kpi-foot"><span className="positive-change"><ArrowUpRight size={13} /> High opportunity</span></div>
+            </div>
+          </section>
+
+          <section className="charts-grid">
+            <div className="panel mobility-panel">
+              <div className="panel-heading">
+                <div><h3>Mobility activity</h3><p>Illustrative hourly mobility profile</p></div>
+                <span className="panel-tag"><span className="live-dot"></span> Activity</span>
+              </div>
+              <div className="chart-legend"><span></span> Mobility index</div>
+              <div className="chart-area">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={hourlyData} margin={{ top: 12, right: 8, left: -22, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="mobilityGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#16b8a6" stopOpacity={0.25} />
+                        <stop offset="95%" stopColor="#16b8a6" stopOpacity={0.01} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 5" vertical={false} stroke="#edf0f4" />
+                    <XAxis dataKey="time" tickLine={false} axisLine={false} tick={{ fill: '#929baa', fontSize: 11 }} />
+                    <YAxis tickLine={false} axisLine={false} tick={{ fill: '#929baa', fontSize: 11 }} />
+                    <Tooltip />
+                    <Area type="monotone" dataKey="mobility" stroke="#16b8a6" strokeWidth={2.5} fill="url(#mobilityGradient)" />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="panel category-panel">
+              <div className="panel-heading">
+                <div><h3>Retail landscape</h3><p>Stores vs competitors by category</p></div>
+                <span className="panel-tag">5 categories</span>
+              </div>
+              <div className="chart-legend category-legend"><span></span> Stores <span className="legend-competitor"></span> Competitors</div>
+              <div className="chart-area">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={categoryData} barGap={4} margin={{ top: 10, right: 0, left: -24, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 5" vertical={false} stroke="#edf0f4" />
+                    <XAxis dataKey="category" tickLine={false} axisLine={false} tick={{ fill: '#929baa', fontSize: 10 }} />
+                    <YAxis tickLine={false} axisLine={false} tick={{ fill: '#929baa', fontSize: 11 }} />
+                    <Tooltip />
+                    <Bar dataKey="stores" fill="#16b8a6" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="competitors" fill="#b9c4d4" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </section>
+
+          <section className="bottom-grid">
+            <div className="panel recommendations-panel">
+              <div className="panel-heading">
+                <div><h3>Top location recommendations</h3><p>Ranked opportunities from the PulseScore engine</p></div>
+                <button className="view-all" onClick={() => setActivePage('PulseScore')}>View all <ArrowUpRight size={15} /></button>
+              </div>
+              <div className="recommendation-table">
+                <div className="table-header"><span>LOCATION</span><span>CATEGORY</span><span>PULSESCORE</span><span>LEVEL</span></div>
+                {recommendations.map((item) => (
+                  <div className="table-row" key={item.id}>
+                    <span className="location-cell"><CircleDot size={15} />{item.location}</span>
+                    <span>{item.category}</span>
+                    <strong>{item.score.toFixed(2)}</strong>
+                    <span className={`level level-${item.level.toLowerCase()}`}>{item.level}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="data-note">Top candidate details from the Day 15 recommendation output. Other rows are illustrative dashboard examples.</div>
+            </div>
+
+            <div className="insight-panel">
+              <div className="insight-icon"><Zap size={20} /></div>
+              <div className="insight-label">PULSESCORE INSIGHT</div>
+              <h3>A new opportunity is emerging.</h3>
+              <p>Your leading candidate scores <strong>84.10</strong> and is matched to the Lifestyle category.</p>
+              <div className="insight-divider"></div>
+              <div className="insight-stat"><span>Recommended category</span><strong>Lifestyle</strong></div>
+              <div className="insight-stat"><span>Candidate zones</span><strong>94</strong></div>
+              <button className="insight-button" onClick={() => setActivePage('PulseScore')}>Explore recommendations <ArrowUpRight size={16} /></button>
+            </div>
+          </section>
+
+
+            </>
+          ) : (
+            <section className="page-content">
+              <div className="page-intro">
+                <div className="page-icon">
+                  {activePage === 'Mobility Map' && <Map size={25} />}
+                  {activePage === 'Store Analytics' && <Store size={25} />}
+                  {activePage === 'Hotspots' && <Flame size={25} />}
+                  {activePage === 'PulseScore' && <Target size={25} />}
+                </div>
+                <div>
+                  <h2>{activePage} Intelligence</h2>
+                  <p>
+                    {activePage === 'Mobility Map' && 'Explore geographic mobility patterns and location intelligence.'}
+                    {activePage === 'Store Analytics' && 'Understand retail distribution and competitor coverage.'}
+                    {activePage === 'Hotspots' && 'Explore the six mobility hotspots identified by GeoPulse.'}
+                    {activePage === 'PulseScore' && 'Discover and evaluate high-potential retail locations.'}
+                  </p>
+                </div>
+              </div>
+
+              {activePage === 'Mobility Map' && (
+                <>
+                  <div className="page-metrics">
+                    <div className="page-metric"><span>Mobility hotspots</span><strong>6</strong></div>
+                    <div className="page-metric"><span>White-space zones</span><strong>94</strong></div>
+                    <div className="page-metric"><span>Analysis engine</span><strong>H3</strong></div>
+                  </div>
+                  <div className="page-panel">
+                    <Map size={30} />
+                    <h3>Mobility Map Workspace</h3>
+                    <p>Your geographic mobility map will be integrated here using the project hotspot and H3 datasets.</p>
+                    <span className="page-status">Map integration planned</span>
+                  </div>
+                </>
+              )}
+
+              {activePage === 'Store Analytics' && (
+                <>
+                  <div className="page-metrics">
+                    <div className="page-metric"><span>Retail stores</span><strong>20</strong></div>
+                    <div className="page-metric"><span>Competitor locations</span><strong>30</strong></div>
+                    <div className="page-metric"><span>Retail categories</span><strong>5</strong></div>
+                  </div>
+                  <div className="page-panel">
+                    <h3>Retail Category Overview</h3>
+                    <div className="category-list">
+                      {categoryData.map(item => (
+                        <div className="category-item" key={item.category}>
+                          <span>{item.category}</span>
+                          <strong>{item.stores} stores</strong>
+                          <span>{item.competitors} competitors</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {activePage === 'Hotspots' && (
+                <>
+                  <div className="page-metrics">
+                    <div className="page-metric"><span>Detected hotspots</span><strong>6</strong></div>
+                    <div className="page-metric"><span>Mobility analysis</span><strong>H3</strong></div>
+                    <div className="page-metric"><span>Project phase</span><strong>Day 10</strong></div>
+                  </div>
+                  <div className="page-panel">
+                    <Flame size={30} />
+                    <h3>Mobility Hotspot Explorer</h3>
+                    <p>Explore the six hotspot locations generated by the GeoPulse mobility analysis.</p>
+                    <span className="page-status">Hotspot dataset available in project files</span>
+                  </div>
+                </>
+              )}
+
+              {activePage === 'PulseScore' && (
+                <>
+                  <div className="page-metrics">
+                    <div className="page-metric"><span>Candidate locations</span><strong>94</strong></div>
+                    <div className="page-metric"><span>Top PulseScore</span><strong>84.10</strong></div>
+                    <div className="page-metric"><span>High recommendations</span><strong>2</strong></div>
+                  </div>
+                  <div className="page-panel">
+                    <h3>Top PulseScore Recommendations</h3>
+                    <div className="category-list">
+                      {recommendations.map(item => (
+                        <div className="category-item" key={item.id}>
+                          <span>{item.location}</span>
+                          <strong>{item.score.toFixed(2)}</strong>
+                          <span className={`level level-${item.level.toLowerCase()}`}>{item.level}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="page-disclaimer">
+                      The first recommendation is from the Day 15 output.
+                      The remaining displayed rows are illustrative examples.
+                    </p>
+                  </div>
+                </>
+              )}
+            </section>
+          )}
+          <footer className="footer">
+            <span>© 2026 GeoPulse · Location Intelligence Platform</span>
+            <span>Built with React + Vite <span className="footer-dot">●</span></span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  )
+}
+
+export default App
