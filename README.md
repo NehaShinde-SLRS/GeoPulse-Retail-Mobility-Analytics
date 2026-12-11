@@ -73,7 +73,7 @@ Days| Milestones| Status
 12| Dynamic Catchment Intelligence| ✅ Completed
 13| Competitor & Cannibalization Intelligence| ✅ Completed
 14| Retail White-Space Detection| ✅ Completed
-15| PulseScore / Retail Opportunity Ranking| 🔜 Planned
+15| PulseScore / Retail Opportunity Ranking| ✅ Completed
 16–18| FastAPI backend, React dashboard, and interactive maps| 🔜 Planned
 19–20| Airflow automation, testing, documentation, and final demo| 🔜 Planned
 
