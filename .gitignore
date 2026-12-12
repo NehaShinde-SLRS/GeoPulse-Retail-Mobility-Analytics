@@ -1,0 +1,10 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+# Environment and secrets
+.env
+venv/
+.venv/
+# Frontend dependencies and build
+node_modules/
+dist/

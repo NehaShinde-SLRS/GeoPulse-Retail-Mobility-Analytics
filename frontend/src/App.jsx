@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   Activity, LayoutDashboard, Map, Store, Flame, Target,
   Bell, Search, Menu, ArrowUpRight, Users, MapPin,
@@ -10,6 +10,7 @@ import {
   CartesianGrid, Tooltip, BarChart, Bar
 } from 'recharts'
 import './App.css'
+import GeoMap from './GeoMap'
 
 const hourlyData = [
   { time: '6 AM', mobility: 32 },
@@ -49,6 +50,77 @@ const navigation = [
 function App() {
   const [activePage, setActivePage] = useState('Overview')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  const [stores, setStores] = useState([])
+  const [mobilityData, setMobilityData] = useState([])
+  const [recommendationData, setRecommendationData] = useState([])
+  const [mapData, setMapData] = useState(null)
+  const [apiLoading, setApiLoading] = useState(true)
+  const [apiError, setApiError] = useState('')
+
+  useEffect(() => {
+    async function fetchDashboardData() {
+      try {
+        const [storesResponse, mobilityResponse, recommendationsResponse, mapResponse] =
+          await Promise.all([
+            fetch('/api/stores'),
+            fetch('/api/mobility'),
+            fetch('/api/recommendations'),
+            fetch('/api/map-data')
+          ])
+
+        if (!storesResponse.ok || !mobilityResponse.ok || !recommendationsResponse.ok) {
+          throw new Error('One or more API requests failed.')
+        }
+
+        const [storesResult, mobilityResult, recommendationsResult, mapResult] =
+          await Promise.all([
+            storesResponse.json(),
+            mobilityResponse.json(),
+            recommendationsResponse.json(),
+            mapResponse.json()
+          ])
+
+        setStores(storesResult.data)
+        setMapData(mapResult)
+        setMobilityData(
+          mobilityResult.data.map(item => ({
+            time: `${item.hour}:00`,
+            mobility: item.total_pings
+          }))
+        )
+        setRecommendationData(
+          recommendationsResult.data.map(item => ({
+            id: item.recommendation_rank,
+            location: `Rank ${item.recommendation_rank} · H3 ${item.h3_cell}`,
+            category: item.recommended_category,
+            score: item.PulseScore,
+            level: item.recommendation_level
+          }))
+        )
+      } catch (error) {
+        setApiError(error.message)
+        console.error('GeoPulse API error:', error)
+      } finally {
+        setApiLoading(false)
+      }
+    }
+
+    fetchDashboardData()
+  }, [])
+
+  const liveCategoryCounts = stores.reduce((counts, store) => {
+    counts[store.Category] = (counts[store.Category] || 0) + 1
+    return counts
+  }, {})
+
+  const liveCategoryData = Object.entries(liveCategoryCounts).map(
+    ([category, count]) => ({
+      category,
+      stores: count,
+      competitors: 0
+    })
+  )
 
   return (
     <div className="app-shell">
@@ -128,7 +200,7 @@ function App() {
           <section className="kpi-grid">
             <div className="kpi-card">
               <div className="kpi-top"><span>Total retail stores</span><div className="kpi-icon blue"><Store size={19} /></div></div>
-              <div className="kpi-value">20</div>
+              <div className="kpi-value">{stores.length}</div>
               <div className="kpi-foot"><span className="neutral-change">Across 5 categories</span></div>
             </div>
             <div className="kpi-card">
@@ -138,7 +210,7 @@ function App() {
             </div>
             <div className="kpi-card">
               <div className="kpi-top"><span>White-space candidates</span><div className="kpi-icon purple"><MapPin size={19} /></div></div>
-              <div className="kpi-value">94</div>
+              <div className="kpi-value">{recommendationData.length}</div>
               <div className="kpi-foot"><span className="neutral-change">Underserved H3 cells</span></div>
             </div>
             <div className="kpi-card">
@@ -151,13 +223,13 @@ function App() {
           <section className="charts-grid">
             <div className="panel mobility-panel">
               <div className="panel-heading">
-                <div><h3>Mobility activity</h3><p>Illustrative hourly mobility profile</p></div>
+                <div><h3>Mobility activity</h3><p>Hourly GPS ping counts from the analytics API</p></div>
                 <span className="panel-tag"><span className="live-dot"></span> Activity</span>
               </div>
-              <div className="chart-legend"><span></span> Mobility index</div>
+              <div className="chart-legend"><span></span> Total GPS pings</div>
               <div className="chart-area">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={hourlyData} margin={{ top: 12, right: 8, left: -22, bottom: 0 }}>
+                  <AreaChart data={mobilityData} margin={{ top: 12, right: 8, left: -22, bottom: 0 }}>
                     <defs>
                       <linearGradient id="mobilityGradient" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#16b8a6" stopOpacity={0.25} />
@@ -182,7 +254,7 @@ function App() {
               <div className="chart-legend category-legend"><span></span> Stores <span className="legend-competitor"></span> Competitors</div>
               <div className="chart-area">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={categoryData} barGap={4} margin={{ top: 10, right: 0, left: -24, bottom: 0 }}>
+                  <BarChart data={liveCategoryData} barGap={4} margin={{ top: 10, right: 0, left: -24, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 5" vertical={false} stroke="#edf0f4" />
                     <XAxis dataKey="category" tickLine={false} axisLine={false} tick={{ fill: '#929baa', fontSize: 10 }} />
                     <YAxis tickLine={false} axisLine={false} tick={{ fill: '#929baa', fontSize: 11 }} />
@@ -203,7 +275,7 @@ function App() {
               </div>
               <div className="recommendation-table">
                 <div className="table-header"><span>LOCATION</span><span>CATEGORY</span><span>PULSESCORE</span><span>LEVEL</span></div>
-                {recommendations.map((item) => (
+                {recommendationData.slice(0, 4).map((item) => (
                   <div className="table-row" key={item.id}>
                     <span className="location-cell"><CircleDot size={15} />{item.location}</span>
                     <span>{item.category}</span>
@@ -212,7 +284,7 @@ function App() {
                   </div>
                 ))}
               </div>
-              <div className="data-note">Top candidate details from the Day 15 recommendation output. Other rows are illustrative dashboard examples.</div>
+              <div className="data-note">{apiLoading ? "Loading live analytics..." : apiError ? `API error: ${apiError}` : `Live data connected: ${stores.length} stores and ${recommendationData.length} recommendations.`}</div>
             </div>
 
             <div className="insight-panel">
@@ -257,10 +329,20 @@ function App() {
                     <div className="page-metric"><span>Analysis engine</span><strong>H3</strong></div>
                   </div>
                   <div className="page-panel">
-                    <Map size={30} />
-                    <h3>Mobility Map Workspace</h3>
-                    <p>Your geographic mobility map will be integrated here using the project hotspot and H3 datasets.</p>
-                    <span className="page-status">Map integration planned</span>
+                    <h3>GeoPulse Geographic Intelligence Map</h3>
+                    <p>Explore retail stores, underserved H3 zones, and PulseScore recommendations.</p>
+                    {mapData ? (
+                      <>
+                        <div className="page-metrics">
+                          <div className="page-metric"><span>Stores</span><strong>{mapData.stores.count}</strong></div>
+                          <div className="page-metric"><span>Underserved zones</span><strong>{mapData.white_space.count}</strong></div>
+                          <div className="page-metric"><span>Recommendations</span><strong>{mapData.recommendations.count}</strong></div>
+                        </div>
+                        <GeoMap mapData={mapData} />
+                      </>
+                    ) : (
+                      <p>{apiLoading ? 'Loading geographic data...' : 'Geographic data unavailable.'}</p>
+                    )}
                   </div>
                 </>
               )}
@@ -313,7 +395,7 @@ function App() {
                   <div className="page-panel">
                     <h3>Top PulseScore Recommendations</h3>
                     <div className="category-list">
-                      {recommendations.map(item => (
+                      {recommendationData.slice(0, 4).map(item => (
                         <div className="category-item" key={item.id}>
                           <span>{item.location}</span>
                           <strong>{item.score.toFixed(2)}</strong>
@@ -322,8 +404,7 @@ function App() {
                       ))}
                     </div>
                     <p className="page-disclaimer">
-                      The first recommendation is from the Day 15 output.
-                      The remaining displayed rows are illustrative examples.
+                      All recommendations are retrieved live from the Day 15 PulseScore engine API.
                     </p>
                   </div>
                 </>
