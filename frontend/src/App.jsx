@@ -10,7 +10,7 @@ import {
   CartesianGrid, Tooltip, BarChart, Bar
 } from 'recharts'
 import './App.css'
-import GeoMap from './GeoMap'
+import MapLibreMap from './MapLibreMap'
 
 const hourlyData = [
   { time: '6 AM', mobility: 32 },
@@ -53,7 +53,14 @@ function App() {
 
   const [stores, setStores] = useState([])
   const [mobilityData, setMobilityData] = useState([])
+  const [hotspots, setHotspots] = useState([])
   const [recommendationData, setRecommendationData] = useState([])
+  const [scenarioWeights, setScenarioWeights] = useState({
+    mobility: 35,
+    underserved: 30,
+    competitor: 20,
+    categoryFit: 15
+  })
   const [mapData, setMapData] = useState(null)
   const [apiLoading, setApiLoading] = useState(true)
   const [apiError, setApiError] = useState('')
@@ -61,27 +68,30 @@ function App() {
   useEffect(() => {
     async function fetchDashboardData() {
       try {
-        const [storesResponse, mobilityResponse, recommendationsResponse, mapResponse] =
+        const [storesResponse, mobilityResponse, recommendationsResponse, mapResponse, hotspotsResponse] =
           await Promise.all([
             fetch('/api/stores'),
             fetch('/api/mobility'),
             fetch('/api/recommendations'),
-            fetch('/api/map-data')
+            fetch('/api/map-data'),
+            fetch('/api/hotspots')
           ])
 
-        if (!storesResponse.ok || !mobilityResponse.ok || !recommendationsResponse.ok) {
+        if (!storesResponse.ok || !mobilityResponse.ok || !recommendationsResponse.ok || !mapResponse.ok || !hotspotsResponse.ok) {
           throw new Error('One or more API requests failed.')
         }
 
-        const [storesResult, mobilityResult, recommendationsResult, mapResult] =
+        const [storesResult, mobilityResult, recommendationsResult, mapResult, hotspotsResult] =
           await Promise.all([
             storesResponse.json(),
             mobilityResponse.json(),
             recommendationsResponse.json(),
-            mapResponse.json()
+            mapResponse.json(),
+            hotspotsResponse.json()
           ])
 
         setStores(storesResult.data)
+        setHotspots(hotspotsResult.hotspots)
         setMapData(mapResult)
         setMobilityData(
           mobilityResult.data.map(item => ({
@@ -95,7 +105,11 @@ function App() {
             location: `Rank ${item.recommendation_rank} · H3 ${item.h3_cell}`,
             category: item.recommended_category,
             score: item.PulseScore,
-            level: item.recommendation_level
+            level: item.recommendation_level,
+            mobilityScore: item.mobility_score,
+            underservedScore: item.underserved_score,
+            competitorOpportunityScore: item.competitor_opportunity_score,
+            categoryFitScore: item.category_fit_score
           }))
         )
       } catch (error) {
@@ -108,6 +122,25 @@ function App() {
 
     fetchDashboardData()
   }, [])
+
+  const scenarioTotalWeight = Object.values(scenarioWeights).reduce(
+    (sum, weight) => sum + weight, 0
+  )
+
+  const scenarioRecommendations = recommendationData
+    .map(item => {
+      const total = scenarioTotalWeight || 1
+      const score = (
+        item.mobilityScore * scenarioWeights.mobility +
+        item.underservedScore * scenarioWeights.underserved +
+        item.competitorOpportunityScore * scenarioWeights.competitor +
+        item.categoryFitScore * scenarioWeights.categoryFit
+      ) / total
+
+      return { ...item, scenarioScore: score }
+    })
+    .sort((a, b) => b.scenarioScore - a.scenarioScore)
+    .map((item, index) => ({ ...item, scenarioRank: index + 1 }))
 
   const liveCategoryCounts = stores.reduce((counts, store) => {
     counts[store.Category] = (counts[store.Category] || 0) + 1
@@ -191,7 +224,7 @@ function App() {
               <h1>{activePage === 'Overview' ? 'Dashboard Overview' : activePage}</h1>
               <p>Your city, decoded. Turn location data into smarter business decisions.</p>
             </div>
-            <div className="date-chip"><Activity size={15} /> Project analytics <span>·</span> Day 16</div>
+            <div className="date-chip"><Activity size={15} /> Project analytics <span>·</span> Day 18</div>
           </section>
 
 
@@ -338,7 +371,7 @@ function App() {
                           <div className="page-metric"><span>Underserved zones</span><strong>{mapData.white_space.count}</strong></div>
                           <div className="page-metric"><span>Recommendations</span><strong>{mapData.recommendations.count}</strong></div>
                         </div>
-                        <GeoMap mapData={mapData} />
+                        <MapLibreMap />
                       </>
                     ) : (
                       <p>{apiLoading ? 'Loading geographic data...' : 'Geographic data unavailable.'}</p>
@@ -372,15 +405,81 @@ function App() {
               {activePage === 'Hotspots' && (
                 <>
                   <div className="page-metrics">
-                    <div className="page-metric"><span>Detected hotspots</span><strong>6</strong></div>
-                    <div className="page-metric"><span>Mobility analysis</span><strong>H3</strong></div>
-                    <div className="page-metric"><span>Project phase</span><strong>Day 10</strong></div>
+                    <div className="page-metric">
+                      <span>Detected hotspots</span>
+                      <strong>{hotspots.length}</strong>
+                    </div>
+                    <div className="page-metric">
+                      <span>Total GPS pings</span>
+                      <strong>{hotspots.reduce((sum, item) => sum + Number(item.gps_ping_count || 0), 0).toLocaleString()}</strong>
+                    </div>
+                    <div className="page-metric">
+                      <span>Unique devices</span>
+                      <strong>{hotspots.reduce((sum, item) => sum + Number(item.unique_devices || 0), 0).toLocaleString()}</strong>
+                    </div>
+                    <div className="page-metric">
+                      <span>Analysis engine</span>
+                      <strong>H3</strong>
+                    </div>
                   </div>
-                  <div className="page-panel">
-                    <Flame size={30} />
-                    <h3>Mobility Hotspot Explorer</h3>
-                    <p>Explore the six hotspot locations generated by the GeoPulse mobility analysis.</p>
-                    <span className="page-status">Hotspot dataset available in project files</span>
+
+                  <div className="page-panel hotspot-explorer">
+                    <h3><Flame size={22} /> Mobility Hotspot Explorer</h3>
+                    <p>Live hotspot intelligence from the GeoPulse mobility dataset.</p>
+
+                    {apiLoading ? (
+                      <p>Loading hotspot records...</p>
+                    ) : hotspots.length === 0 ? (
+                      <p>No hotspot records are currently available.</p>
+                    ) : (
+                      <div className="hotspot-grid">
+                        {hotspots.map((item) => (
+                          <article className="hotspot-card" key={item.hotspot_id}>
+                            <div className="hotspot-card-heading">
+                              <span>Hotspot #{item.hotspot_id}</span>
+                              <span className="hotspot-type">
+                                {item.hotspot_type === 'Major Mobility Region'
+                                  ? 'Major Region'
+                                  : 'Localized Cluster'}
+                              </span>
+                            </div>
+
+                            <div className="hotspot-pings">
+                              {Number(item.gps_ping_count).toLocaleString()}
+                              <small>GPS pings</small>
+                            </div>
+
+                            <div className="hotspot-details">
+                              <div>
+                                <span>Unique devices</span>
+                                <strong>{Number(item.unique_devices).toLocaleString()}</strong>
+                              </div>
+                              <div>
+                                <span>Nearest store</span>
+                                <strong>{item.nearest_store_name}</strong>
+                              </div>
+                              <div>
+                                <span>Store category</span>
+                                <strong>{item.nearest_store_category}</strong>
+                              </div>
+                              <div>
+                                <span>Store distance</span>
+                                <strong>{Number(item.nearest_store_distance_m).toLocaleString(undefined, { maximumFractionDigits: 0 })} m</strong>
+                              </div>
+                            </div>
+
+                            <div className="hotspot-coordinates">
+                              <span>Latitude: {Number(item.center_latitude).toFixed(6)}</span>
+                              <span>Longitude: {Number(item.center_longitude).toFixed(6)}</span>
+                            </div>
+
+                            <div className="hotspot-distance-band">
+                              Retail distance: {item.retail_distance_band}
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </>
               )}
@@ -392,6 +491,94 @@ function App() {
                     <div className="page-metric"><span>Top PulseScore</span><strong>84.10</strong></div>
                     <div className="page-metric"><span>High recommendations</span><strong>2</strong></div>
                   </div>
+                  <div className="page-panel scenario-panel">
+                    <h3>What-If Scenario Simulator</h3>
+                    <p>Adjust the scoring weights to explore how retail opportunity rankings change.</p>
+
+                    {[
+                      ['mobility', 'Mobility', 'GPS mobility intensity'],
+                      ['underserved', 'Underserved opportunity', 'Retail coverage gap'],
+                      ['competitor', 'Competitor opportunity', 'Competitive landscape'],
+                      ['categoryFit', 'Category fit', 'Retail category alignment']
+                    ].map(([key, label, description]) => (
+                      <div className="scenario-control" key={key}>
+                        <div className="scenario-control-heading">
+                          <label htmlFor={`weight-${key}`}>{label}</label>
+                          <strong>{scenarioWeights[key]}%</strong>
+                        </div>
+                        <input
+                          id={`weight-${key}`}
+                          type="range"
+                          min="0"
+                          max="100"
+                          step="1"
+                          value={scenarioWeights[key]}
+                          onChange={(event) => setScenarioWeights(previous => ({
+                            ...previous,
+                            [key]: Number(event.target.value)
+                          }))}
+                        />
+                        <small>{description}</small>
+                      </div>
+                    ))}
+
+                    <div className="scenario-total">
+                      <span>Total selected weight: {scenarioTotalWeight}%</span>
+                      <span>Normalized to 100% for scoring</span>
+                    </div>
+
+                    <button
+                      className="scenario-reset"
+                      onClick={() => setScenarioWeights({
+                        mobility: 35,
+                        underserved: 30,
+                        competitor: 20,
+                        categoryFit: 15
+                      })}
+                    >
+                      Reset baseline weights
+                    </button>
+                  </div>
+
+                  <div className="page-panel scenario-results">
+                    <h3>Scenario Results — Top 10 Candidates</h3>
+                    <p>Rankings update automatically when you adjust the weights.</p>
+
+                    <div className="table-container">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Rank</th>
+                            <th>H3 Candidate</th>
+                            <th>Category</th>
+                            <th>Scenario Score</th>
+                            <th>Baseline Score</th>
+                            <th>Difference</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {scenarioRecommendations.slice(0, 10).map(item => (
+                            <tr key={item.id}>
+                              <td>#{item.scenarioRank}</td>
+                              <td>{item.location}</td>
+                              <td>{item.category}</td>
+                              <td>{item.scenarioScore.toFixed(2)}</td>
+                              <td>{Number(item.score).toFixed(2)}</td>
+                              <td>
+                                {(item.scenarioScore - Number(item.score) >= 0 ? '+' : '')}
+                                {(item.scenarioScore - Number(item.score)).toFixed(2)}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <p className="scenario-disclaimer">
+                      Scenario scores are hypothetical and do not overwrite the original Day 15 PulseScore recommendations.
+                    </p>
+                  </div>
+
                   <div className="page-panel">
                     <h3>Top PulseScore Recommendations</h3>
                     <div className="category-list">

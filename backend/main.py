@@ -153,3 +153,171 @@ def get_map_data():
             "data": recommendations
         }
     }
+
+
+# Day 18: GeoJSON layers for MapLibre
+from pyproj import Transformer
+from shapely import wkt
+from shapely.geometry import mapping
+from shapely.ops import transform as shapely_transform
+
+
+@app.get("/api/map-geojson")
+def get_map_geojson():
+    """Return real geographic layers in WGS84 GeoJSON format."""
+
+    try:
+        stores_df = pd.read_csv(DATA_DIR / "dynamic_store_catchments.csv")
+        competitors_df = pd.read_csv(
+            BASE_DIR / "data" / "synthetic" / "competitor_locations.csv"
+        )
+        mobility_df = pd.read_csv(
+            DATA_DIR / "underserved_retail_zones.csv"
+        )
+
+        # Catchments are stored in UTM Zone 43N.
+        transformer = Transformer.from_crs(
+            "EPSG:32643", "EPSG:4326", always_xy=True
+        )
+
+        def feature(geometry, properties):
+            return {
+                "type": "Feature",
+                "geometry": geometry,
+                "properties": properties
+            }
+
+        # Store point locations
+        store_features = []
+        for _, row in stores_df.iterrows():
+            store_features.append(feature(
+                {
+                    "type": "Point",
+                    "coordinates": [
+                        float(row["longitude"]),
+                        float(row["latitude"])
+                    ]
+                },
+                {
+                    "store_id": str(row["StoreID"]),
+                    "name": str(row["StoreName"]),
+                    "category": str(row["Category"])
+                }
+            ))
+
+        # Reproject and convert catchment polygons to GeoJSON
+        catchment_features = []
+        for _, row in stores_df.iterrows():
+            geometry_text = row.get("Adaptive_Catchment_WKT")
+
+            if pd.isna(geometry_text):
+                continue
+
+            polygon = wkt.loads(geometry_text)
+            polygon_wgs84 = shapely_transform(
+                transformer.transform, polygon
+            )
+
+            catchment_features.append(feature(
+                mapping(polygon_wgs84),
+                {
+                    "store_id": str(row["StoreID"]),
+                    "name": str(row["StoreName"]),
+                    "category": str(row["Category"])
+                }
+            ))
+
+        # Actual competitor point locations
+        competitor_features = []
+        for _, row in competitors_df.iterrows():
+            competitor_features.append(feature(
+                {
+                    "type": "Point",
+                    "coordinates": [
+                        float(row["longitude"]),
+                        float(row["latitude"])
+                    ]
+                },
+                {
+                    "competitor_id": str(row["CompetitorID"]),
+                    "name": str(row["CompetitorName"]),
+                    "category": str(row["Category"]),
+                    "size_sqft": int(row["CompetitorSize_sqft"])
+                }
+            ))
+
+        # Aggregated H3 mobility points, not raw GPS trajectories
+        mobility_features = []
+        for _, row in mobility_df.iterrows():
+            mobility_features.append(feature(
+                {
+                    "type": "Point",
+                    "coordinates": [
+                        float(row["longitude"]),
+                        float(row["latitude"])
+                    ]
+                },
+                {
+                    "h3_cell": str(row["h3_cell"]),
+                    "gps_ping_count": int(row["gps_ping_count"]),
+                    "mobility_score": float(
+                        row["mobility_intensity_score"]
+                    ),
+                    "mobility_level": str(row["mobility_level"])
+                }
+            ))
+
+        def collection(features):
+            return {
+                "type": "FeatureCollection",
+                "features": features
+            }
+
+        return {
+            "crs": "EPSG:4326",
+            "stores": collection(store_features),
+            "catchments": collection(catchment_features),
+            "competitors": collection(competitor_features),
+            "mobility": collection(mobility_features),
+            "counts": {
+                "stores": len(store_features),
+                "catchments": len(catchment_features),
+                "competitors": len(competitor_features),
+                "mobility_cells": len(mobility_features)
+            }
+        }
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not generate map GeoJSON: {str(exc)}"
+        )
+
+
+@app.get("/api/hotspots")
+def get_hotspots():
+    """Return the six verified mobility hotspot records."""
+    try:
+        hotspots_path = BASE_DIR / "data" / "synthetic" / "mobility_hotspots.csv"
+        if not hotspots_path.exists():
+            raise HTTPException(status_code=500, detail="Hotspot dataset not found.")
+
+        hotspots_df = pd.read_csv(hotspots_path)
+        hotspots_df = hotspots_df.astype(object).where(
+            pd.notna(hotspots_df), None
+        )
+
+        records = hotspots_df.where(
+            pd.notnull(hotspots_df), None
+        ).to_dict(orient="records")
+
+        return {
+            "count": len(records),
+            "hotspots": records
+        }
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not load mobility hotspots: {str(exc)}"
+        )

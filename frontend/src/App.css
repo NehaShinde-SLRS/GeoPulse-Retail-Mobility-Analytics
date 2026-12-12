@@ -232,3 +232,295 @@ button { font: inherit; }
   height: 100%;
   font-family: inherit;
 }
+
+
+
+/* Day 18 - MapLibre Interactive Map */
+.maplibre-panel {
+  width: 100%;
+  margin-top: 18px;
+  background: var(--panel, #ffffff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.maplibre-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.maplibre-toolbar strong {
+  font-size: 15px;
+  color: var(--text-primary, #111827);
+}
+
+.maplibre-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.maplibre-toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary, #475569);
+  cursor: pointer;
+}
+
+.maplibre-toggles input {
+  accent-color: #2563eb;
+}
+
+.maplibre-canvas {
+  width: 100%;
+  height: 570px;
+  min-height: 400px;
+  background: #e8eef4;
+}
+
+.maplibre-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 14px 18px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary, #334155);
+}
+
+.maplibre-note {
+  padding: 0 18px 14px;
+  font-size: 11px;
+  color: var(--text-secondary, #64748b);
+}
+
+.map-status {
+  padding: 30px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #475569;
+  text-align: center;
+}
+
+
+
+/* Day 18 - Map filters */
+.maplibre-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.maplibre-filters label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-secondary, #475569);
+}
+
+.maplibre-filters select,
+.maplibre-filters input[type="date"] {
+  padding: 7px 9px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+}
+
+.maplibre-filters input:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+
+/* Day 18: PulseScore Scenario Simulator */
+.scenario-panel,
+.scenario-results {
+  margin-top: 20px;
+}
+
+.scenario-control {
+  margin: 20px 0;
+}
+
+.scenario-control-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.scenario-control input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.scenario-control small {
+  display: block;
+  margin-top: 5px;
+  opacity: 0.7;
+}
+
+.scenario-total {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+  font-size: 0.9rem;
+}
+
+.scenario-reset {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.scenario-reset:hover {
+  background: #1d4ed8;
+}
+
+.scenario-results .table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.scenario-results table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.scenario-results th,
+.scenario-results td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  white-space: nowrap;
+}
+
+.scenario-results th {
+  font-weight: 700;
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.scenario-disclaimer {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+
+/* Day 18 - Mobility Hotspot Explorer */
+.hotspot-explorer > h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hotspot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.hotspot-card {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.hotspot-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.hotspot-type {
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #fff1df;
+  color: #a85b12;
+}
+
+.hotspot-pings {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 22px 0;
+}
+
+.hotspot-pings small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #7b8494;
+  margin-top: 3px;
+}
+
+.hotspot-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
+}
+
+.hotspot-details div {
+  min-width: 0;
+}
+
+.hotspot-details span,
+.hotspot-details strong {
+  display: block;
+}
+
+.hotspot-details span {
+  font-size: 11px;
+  color: #7b8494;
+  margin-bottom: 5px;
+}
+
+.hotspot-details strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.hotspot-coordinates {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  color: #7b8494;
+  margin-top: 20px;
+}
+
+.hotspot-distance-band {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 12px;
+  font-weight: 600;
+}
