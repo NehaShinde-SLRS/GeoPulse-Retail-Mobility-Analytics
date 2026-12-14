@@ -123,6 +123,33 @@ def get_white_space(
     return {"count": len(records), "data": records}
 
 
+
+
+@app.get("/api/competitors")
+def get_competitors(category: Optional[str] = None):
+    """Return competitor locations for live retail analytics."""
+    competitors_path = BASE_DIR / "data" / "synthetic" / "competitor_locations.csv"
+
+    if not competitors_path.exists():
+        raise HTTPException(
+            status_code=500,
+            detail="Competitor dataset not found."
+        )
+
+    records = pd.read_csv(competitors_path).to_dict(orient="records")
+
+    if category:
+        records = [
+            row for row in records
+            if str(row.get("Category", "")).lower() == category.lower()
+        ]
+
+    return {
+        "count": len(records),
+        "data": records
+    }
+
+
 @app.get("/api/map-data")
 def get_map_data():
     """Return geographic datasets for the GeoPulse React map."""
@@ -320,4 +347,29 @@ def get_hotspots():
         raise HTTPException(
             status_code=500,
             detail=f"Could not load mobility hotspots: {str(exc)}"
+        )
+
+
+
+@app.get("/api/pipeline/status")
+def get_pipeline_status():
+    """Return the latest GeoPulse pipeline execution report."""
+
+    import json
+
+    status_path = BASE_DIR / "data" / "processed" / "pipeline_status.json"
+
+    if not status_path.exists():
+        return {
+            "status": "NOT_RUN",
+            "message": "No pipeline execution report is available yet."
+        }
+
+    try:
+        with open(status_path, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to read pipeline status: {exc}"
         )

@@ -24,13 +24,6 @@ const hourlyData = [
   { time: '10 PM', mobility: 38 },
 ]
 
-const categoryData = [
-  { category: 'Lifestyle', stores: 6, competitors: 6 },
-  { category: 'Fashion', stores: 5, competitors: 5 },
-  { category: 'Supermarket', stores: 5, competitors: 7 },
-  { category: 'Electronics', stores: 3, competitors: 8 },
-  { category: 'Convenience', stores: 1, competitors: 4 },
-]
 
 const recommendations = [
   { id: 1, location: 'Zone 01 · H3 8860885001fffff', category: 'Lifestyle', score: 84.10, level: 'High' },
@@ -45,6 +38,7 @@ const navigation = [
   { name: 'Store Analytics', icon: Store },
   { name: 'Hotspots', icon: Flame },
   { name: 'PulseScore', icon: Target },
+  { name: 'Pipeline Monitor', icon: Activity },
 ]
 
 function App() {
@@ -52,6 +46,7 @@ function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   const [stores, setStores] = useState([])
+  const [competitors, setCompetitors] = useState([])
   const [mobilityData, setMobilityData] = useState([])
   const [hotspots, setHotspots] = useState([])
   const [recommendationData, setRecommendationData] = useState([])
@@ -64,33 +59,40 @@ function App() {
   const [mapData, setMapData] = useState(null)
   const [apiLoading, setApiLoading] = useState(true)
   const [apiError, setApiError] = useState('')
+  const [pipelineStatus, setPipelineStatus] = useState(null)
 
   useEffect(() => {
     async function fetchDashboardData() {
       try {
-        const [storesResponse, mobilityResponse, recommendationsResponse, mapResponse, hotspotsResponse] =
+        const [storesResponse, competitorsResponse, mobilityResponse, recommendationsResponse, mapResponse, hotspotsResponse, pipelineResponse] =
           await Promise.all([
             fetch('/api/stores'),
+            fetch('/api/competitors'),
             fetch('/api/mobility'),
             fetch('/api/recommendations'),
             fetch('/api/map-data'),
-            fetch('/api/hotspots')
+            fetch('/api/hotspots'),
+            fetch('/api/pipeline/status')
           ])
 
-        if (!storesResponse.ok || !mobilityResponse.ok || !recommendationsResponse.ok || !mapResponse.ok || !hotspotsResponse.ok) {
+        if (!storesResponse.ok || !competitorsResponse.ok || !mobilityResponse.ok || !recommendationsResponse.ok || !mapResponse.ok || !hotspotsResponse.ok || !pipelineResponse.ok) {
           throw new Error('One or more API requests failed.')
         }
 
-        const [storesResult, mobilityResult, recommendationsResult, mapResult, hotspotsResult] =
+        const [storesResult, competitorsResult, mobilityResult, recommendationsResult, mapResult, hotspotsResult, pipelineResult] =
           await Promise.all([
             storesResponse.json(),
+            competitorsResponse.json(),
             mobilityResponse.json(),
             recommendationsResponse.json(),
             mapResponse.json(),
-            hotspotsResponse.json()
+            hotspotsResponse.json(),
+            pipelineResponse.json()
           ])
 
         setStores(storesResult.data)
+        setPipelineStatus(pipelineResult)
+        setCompetitors(competitorsResult.data)
         setHotspots(hotspotsResult.hotspots)
         setMapData(mapResult)
         setMobilityData(
@@ -122,6 +124,17 @@ function App() {
 
     fetchDashboardData()
   }, [])
+
+  const categoryNames = [...new Set([
+    ...stores.map(item => item.Category).filter(Boolean),
+    ...competitors.map(item => item.Category).filter(Boolean)
+  ])].sort()
+
+  const categoryData = categoryNames.map(category => ({
+    category,
+    stores: stores.filter(item => item.Category === category).length,
+    competitors: competitors.filter(item => item.Category === category).length
+  }))
 
   const scenarioTotalWeight = Object.values(scenarioWeights).reduce(
     (sum, weight) => sum + weight, 0
@@ -224,7 +237,7 @@ function App() {
               <h1>{activePage === 'Overview' ? 'Dashboard Overview' : activePage}</h1>
               <p>Your city, decoded. Turn location data into smarter business decisions.</p>
             </div>
-            <div className="date-chip"><Activity size={15} /> Project analytics <span>·</span> Day 18</div>
+            <div className="date-chip"><Activity size={15} /> Project analytics <span>·</span> Day 19</div>
           </section>
 
 
@@ -383,9 +396,9 @@ function App() {
               {activePage === 'Store Analytics' && (
                 <>
                   <div className="page-metrics">
-                    <div className="page-metric"><span>Retail stores</span><strong>20</strong></div>
-                    <div className="page-metric"><span>Competitor locations</span><strong>30</strong></div>
-                    <div className="page-metric"><span>Retail categories</span><strong>5</strong></div>
+                    <div className="page-metric"><span>Retail stores</span><strong>{stores.length}</strong></div>
+                    <div className="page-metric"><span>Competitor locations</span><strong>{competitors.length}</strong></div>
+                    <div className="page-metric"><span>Retail categories</span><strong>{categoryData.length}</strong></div>
                   </div>
                   <div className="page-panel">
                     <h3>Retail Category Overview</h3>
@@ -593,6 +606,101 @@ function App() {
                     <p className="page-disclaimer">
                       All recommendations are retrieved live from the Day 15 PulseScore engine API.
                     </p>
+                  </div>
+                </>
+              )}
+
+              {activePage === 'Pipeline Monitor' && (
+                <>
+                  <div className="page-metrics">
+                    <div className="page-metric">
+                      <span>Pipeline status</span>
+                      <strong>{pipelineStatus?.status || 'NOT RUN'}</strong>
+                    </div>
+                    <div className="page-metric">
+                      <span>Execution duration</span>
+                      <strong>{pipelineStatus?.duration_seconds != null
+                        ? `${Number(pipelineStatus.duration_seconds).toFixed(2)} s`
+                        : '—'}</strong>
+                    </div>
+                    <div className="page-metric">
+                      <span>Source validation</span>
+                      <strong>{pipelineStatus?.source_validation?.passed ? 'Passed' : 'Pending'}</strong>
+                    </div>
+                    <div className="page-metric">
+                      <span>Data quality</span>
+                      <strong>{pipelineStatus?.data_quality?.passed ? 'Passed' : 'Pending'}</strong>
+                    </div>
+                  </div>
+
+                  <div className="page-panel">
+                    <h3>Pipeline Execution Monitor</h3>
+                    <p>Latest execution report retrieved from the GeoPulse backend.</p>
+
+                    {!pipelineStatus ? (
+                      <p>Loading pipeline execution report...</p>
+                    ) : (
+                      <>
+                        <div className="category-list">
+                          <div className="category-item">
+                            <span>Overall execution</span>
+                            <strong>{pipelineStatus.status}</strong>
+                          </div>
+                          <div className="category-item">
+                            <span>Started at</span>
+                            <strong>{pipelineStatus.started_at || '—'}</strong>
+                          </div>
+                          <div className="category-item">
+                            <span>Completed at</span>
+                            <strong>{pipelineStatus.completed_at || '—'}</strong>
+                          </div>
+                        </div>
+
+                        <h3>Automated Processing</h3>
+                        <div className="category-list">
+                          <div className="category-item">
+                            <span>Hourly mobility processing</span>
+                            <strong>
+                              {pipelineStatus.processing?.passed ? 'PASSED' : 'FAILED'}
+                            </strong>
+                          </div>
+                          <div className="category-item">
+                            <span>Raw GPS records processed</span>
+                            <strong>
+                              {Number(pipelineStatus.processing?.hourly_mobility?.source_rows || 0).toLocaleString()}
+                            </strong>
+                          </div>
+                          <div className="category-item">
+                            <span>Hourly records generated</span>
+                            <strong>
+                              {Number(pipelineStatus.processing?.hourly_mobility?.output_rows || 0).toLocaleString()}
+                            </strong>
+                          </div>
+                        </div>
+
+                        <h3>Data Quality Checks</h3>
+                        <div className="category-list">
+                          {Object.entries(pipelineStatus.data_quality?.checks || {}).map(([name, check]) => (
+                            <div className="category-item" key={name}>
+                              <span>{name.replaceAll('_', ' ')}</span>
+                              <strong>
+                                {check.passed ? 'PASSED' : 'FAILED'} · {check.rows ?? 0} rows
+                              </strong>
+                            </div>
+                          ))}
+                        </div>
+
+                        <h3>Processed Record Counts</h3>
+                        <div className="category-list">
+                          {Object.entries(pipelineStatus.record_counts || {}).map(([name, count]) => (
+                            <div className="category-item" key={name}>
+                              <span>{name.replaceAll('_', ' ')}</span>
+                              <strong>{Number(count).toLocaleString()}</strong>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </div>
                 </>
               )}

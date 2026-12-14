@@ -8,3 +8,5 @@ venv/
 # Frontend dependencies and build
 node_modules/
 dist/
+
+data/processed/pipeline_status.json
