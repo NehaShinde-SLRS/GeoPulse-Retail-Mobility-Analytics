@@ -1,0 +1,5 @@
+fastapi==0.168.1
+uvicorn==0.58.0
+pandas==2.2.3
+pyproj==3.8.0
+shapely==2.2.0
